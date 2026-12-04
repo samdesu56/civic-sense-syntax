@@ -202,6 +202,9 @@ function App() {
       if (!mounted) return;
       setAuthError('');
       setSession(nextSession ?? null);
+      const [runawayEvent, setRunawayEvent] = useState(null);
+      const [formFilledSignal, setFormFilledSignal] = useState(0);
+      const [reportSubmittedSignal, setReportSubmittedSignal] = useState(0);
       setAuthLoading(false);
     });
 
@@ -419,6 +422,7 @@ function App() {
   const handleRunawayAttempt = (attemptNumber) => {
     const eventId = `${Date.now()}-${Math.random()}`;
     if (attemptNumber >= 4) {
+      setPipAnnouncement(RUNAWAY_SURRENDER_COMMENT);
       setRunawayState({ attempts: 4, caught: true });
       setRunawayEvent({
         id: eventId,
