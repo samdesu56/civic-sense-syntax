@@ -1,0 +1,270 @@
+CIVICSENSE — PROJECT HANDOFF / CONTEXT FILE Last updated: 2 December
+2026
+
+1.  PROJECT OVERVIEW Project name: CivicSense
+
+CivicSense is a college project: a public-infrastructure issue reporting
+platform. Citizens should be able to report problems such as: - Potholes
+/ damaged roads - Broken or damaged streetlights - Overflowing garbage
+bins - Water leakage
+
+A citizen should be able to submit a report with a category, photograph,
+location and description, then track its status. Admins should
+eventually be able to review reports, filter them and update their
+status.
+
+Suggested report statuses: - Pending - In Progress - Resolved
+
+The goal is to build a convincing, polished, usable project — not just a
+generic-looking AI-generated landing page.
+
+2.  CURRENT DESIGN DIRECTION The user initially selected a dark
+    navy/blue dashboard, but later decided it looked too AI-generated
+    and chose a different direction:
+
+SELECTED DIRECTION: Clean Government / Public-Service Portal - White and
+very light grey backgrounds - Professional blue as the primary colour -
+Teal as a secondary accent - Clean, modern typography - Generous but
+intentional spacing - Subtle borders and soft shadows - Accessible,
+readable and responsive layout - Avoid excessive gradients, glowing
+effects, decorative animations, giant empty hero sections, generic SaaS
+styling and over-designed cards - The site should feel like a credible
+civic/public-service platform, not an AI template
+
+Important design feedback from the user: The current result feels “made
+from AI”. Do not just change colours and keep the same generic layout.
+Think about a more distinctive, grounded visual hierarchy and realistic
+public-service experience. Prefer purposeful content, restrained styling
+and practical usability.
+
+The user liked the second visual direction previously shown: a clean
+government portal with a white background and blue/teal accents.
+
+3.  TECH STACK
+
+-   React + Vite (JavaScript, not TypeScript unless there is a strong
+    reason)
+-   Tailwind CSS v4
+-   Lucide React icons
+-   Supabase planned for backend (not configured yet)
+-   Git/GitHub planned for version control
+-   Vercel planned for deployment
+
+Do not install unnecessary packages. Do not configure Supabase until the
+frontend direction and flows are agreed.
+
+4.  LOCAL DEVELOPMENT ENVIRONMENT
+
+-   OS: Windows
+-   Editor: VS Code
+-   Antigravity extension/assistant is available inside VS Code and has
+    been used to edit the project
+-   Project folder: D:
+-   Node.js and Git are installed
+-   Vite development server previously worked at: http://localhost:5173/
+-   Use the VS Code integrated terminal (Ctrl + `)
+-   Start the dev server with: npm run dev
+-   Check lint with: npm run lint
+-   Check production build with: npm run build
+
+The user prefers to stay in VS Code. Do not tell them to switch back to
+another IDE.
+
+5.  SETUP ALREADY COMPLETED
+
+-   Created a React + Vite project in D:
+
+-   Ran npm install
+
+-   Installed/used these packages: lucide-react, @supabase/supabase-js,
+    tailwindcss, @tailwindcss/vite
+
+-   Vite config was updated to include React and Tailwind:
+
+    import { defineConfig } from ‘vite’ import react from
+    ‘@vitejs/plugin-react’ import tailwindcss from ‘@tailwindcss/vite’
+
+    export default defineConfig({ plugins: [react(), tailwindcss()], })
+
+-   src/index.css was replaced with:
+
+    @import “tailwindcss”;
+
+-   src/main.jsx was checked and contains:
+
+    import { StrictMode } from ‘react’ import { createRoot } from
+    ‘react-dom/client’ import ‘./index.css’ import App from ‘./App.jsx’
+
+    createRoot(document.getElementById(‘root’)).render( , )
+
+-   The user confirmed there were no errors after updating
+    vite.config.js.
+
+-   Vite app was started successfully and opened in the browser.
+
+6.  WHAT ANTIGRAVITY IMPLEMENTED Antigravity reported that it
+    implemented a landing page with:
+
+-   index.html metadata: lang=“en”, dark color-scheme meta tag,
+    CivicSense title/description
+-   index.css with dark navy palette tokens, focus-visible outlines,
+    skip-link utility and dialog scroll-containment styles
+-   civicData.js with INITIAL_STATS, ISSUE_CATEGORIES,
+    HOW_IT_WORKS_STEPS and INITIAL_RECENT_REPORTS
+-   Navbar.jsx with CivicSense brand mark, Overview / Statistics / How
+    It Works links, responsive mobile drawer and Report an Issue button
+-   Hero.jsx with explanatory content, Report an Issue CTA, categories
+    and a recent-report preview panel
+-   StatsSection.jsx with reported, resolved and ongoing issue cards,
+    progress bars and category breakdown
+-   HowItWorks.jsx with a four-step citizen workflow
+-   ReportIssueModal.jsx using native , with Esc/backdrop dismissal and
+    accessible form labels
+-   Footer.jsx
+-   App.jsx wiring the sections and modal together
+
+Antigravity said: - npm run lint passed (eslint . exited with code 0) -
+npm run build passed (vite build completed successfully)
+
+These are reported results from Antigravity; rerun them after further
+changes.
+
+7.  CURRENT FUNCTIONALITY / KNOWN GAPS
+
+-   The page currently uses hardcoded sample/demo data, not live backend
+    data.
+-   The initial report list felt too crowded; user said there were
+    already too many reports. The user wanted the sample reports reduced
+    to around 3.
+-   The user submitted a demo report in the modal, but image
+    selection/clicking photos did not work as expected.
+-   The image upload should be a real file input, with local preview
+    only for now. No permanent upload until Supabase Storage is
+    implemented.
+-   The user wants a usable report form with:
+    -   Category selection
+    -   Photo selection (optional)
+    -   Image preview before submit
+    -   Remove/replace selected image
+    -   Location
+    -   Description
+    -   Submit button
+-   Accept JPG, JPEG, PNG and WEBP; validate max file size of 5 MB.
+-   The form should still work if no image is attached.
+-   Do not pretend images are permanently stored. Browser-side preview
+    is temporary only.
+-   New demo submissions should appear at the top of the recent reports
+    list and the demo stats should remain internally consistent.
+
+The user later asked whether the UI could be changed. They selected the
+clean government portal direction (white/blue/teal), but has not yet
+confirmed the redesign is satisfactory. Their latest feedback is that
+the current UI looks AI-generated and they are trying to attach a
+screenshot/image but cannot. They are considering continuing with
+another ChatGPT account because of the attachment issue. Help them
+preserve project context and ask for a screenshot only if they can
+attach one; otherwise they can describe the issue or paste code.
+
+8.  PLANNED PRODUCT STRUCTURE Eventually the project should have these
+    areas:
+
+-   Landing page
+-   Citizen dashboard / issue feed
+-   Report Issue form
+-   Issue details and status tracking
+-   My Reports
+-   Admin dashboard to view, filter and manage reports
+
+Potential UX improvements: - A clear distinction between the public
+landing page and the signed-in citizen dashboard - Realistic report
+cards with issue photo thumbnail, category, location, date and status -
+A clear map/location experience when backend and map provider are
+chosen - A sensible empty state when there are no reports - Search and
+category/status filters for reports - Accessible form labels, keyboard
+focus and mobile-friendly navigation
+
+Do not implement all of these at once. Build in small, testable steps.
+
+9.  FUTURE BACKEND PLAN (NOT DONE YET) Supabase is planned for:
+
+-   Authentication (citizen/admin roles)
+-   Database for issue reports
+-   Storage for uploaded report photos
+-   Status tracking and admin updates
+
+Possible report fields to consider later: - id - title - description -
+category - location text and/or coordinates - image URL/path - status -
+created_at - created_by
+
+Security matters: use Supabase Row Level Security. Never put a
+service-role key in frontend code. Store public project configuration in
+environment variables and do not commit .env secrets. Do not add real
+authentication/backend until the frontend flow is understood and agreed.
+
+10. TOOLS / HOW TO WORK Current workflow:
+
+-   ChatGPT: plan, explain, review, debug and help the user understand
+    code
+-   Antigravity in VS Code: edit project files and implement agreed
+    changes
+-   Claude: optional for complex code review or tricky bugs; not
+    necessary for every task
+
+Avoid asking multiple AI tools to rewrite the same files at once. That
+can cause conflicting changes. Have one tool implement a change, then
+review/test it.
+
+11. HOW TO HELP THE USER The user is a first-year CSE student and is
+    still learning frontend development. They prefer:
+
+-   Casual, friendly Hinglish / “bro” / “bhai” style
+-   Beginner-friendly explanations
+-   One step at a time
+-   Practical instructions with exact filenames and commands
+-   Explain why a change is needed, not just paste code
+-   Do not overwhelm them with a huge checklist
+-   Do not replace whole files unless necessary; explain what is being
+    changed
+-   When debugging, ask for the exact error or screenshot rather than
+    guessing
+-   The user often uses Antigravity to modify files, so provide a clear
+    prompt when that is the best route
+
+The user has explicitly expressed concern that the design looks
+AI-generated. Take that seriously. Do not simply produce another generic
+prompt with a list of standard landing-page sections. First discuss the
+actual user journey, visual references, and what feels artificial. If
+the user can share a screenshot, inspect it. If not, ask them to
+describe what looks wrong.
+
+12. IMMEDIATE NEXT STEPS
+
+13. Do not start Supabase yet.
+
+14. Review the current UI and identify why it feels
+    generic/AI-generated.
+
+15. Refine the design direction into a credible civic-service portal
+    with a distinctive layout and restrained visual language.
+
+16. Confirm the landing page and report flow look/feel right.
+
+17. Ensure only about 3 sample reports are shown.
+
+18. Make photo selection and local preview work in the report form.
+
+19. Run npm run lint and npm run build after changes.
+
+20. Only then plan the citizen dashboard and Supabase integration.
+
+21. IMPORTANT PROJECT SAFETY / HYGIENE
+
+-   Keep the project folder as D:unless the user says otherwise.
+-   Do not delete existing files blindly.
+-   Do not overwrite working components without inspecting them.
+-   Do not commit .env files or credentials.
+-   Do not claim backend functionality exists when it is only demo/local
+    state.
+-   Keep the user in control of changes; explain before large rewrites.
+
+END OF HANDOFF
