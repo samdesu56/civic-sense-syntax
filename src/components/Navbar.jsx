@@ -32,6 +32,12 @@ function Navbar({
     onNavigate('/admin');
   };
 
+  const handleInterviewClick = (event) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate('/interview');
+  };
+
   const userDisplay =
     session?.user?.user_metadata?.full_name || session?.user?.email || 'Signed in';
 
@@ -76,6 +82,15 @@ function Navbar({
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/interview"
+                onClick={handleInterviewClick}
+                className="inline-flex min-h-9 items-center text-[#FF7A00] transition-colors hover:text-[#FFF0E2]"
+              >
+                Interview
+              </a>
+            </li>
             <li>
               <a
                 href="/admin"
@@ -163,6 +178,15 @@ function Navbar({
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/interview"
+                onClick={handleInterviewClick}
+                className="flex min-h-11 items-center rounded-md px-3 text-[#FF7A00] transition-colors hover:bg-[#202936] hover:text-[#FFF0E2]"
+              >
+                Interview Showdown
+              </a>
+            </li>
             <li>
               <a
                 href="/admin"

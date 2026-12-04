@@ -8,6 +8,7 @@ import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import ReportIssueModal from './components/ReportIssueModal';
 import OfficerPip from './components/OfficerPip';
+import InterviewShowdown from './components/interview/InterviewShowdown';
 import AdminAuthGate from './components/admin/AdminAuthGate';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminOverview from './components/admin/AdminOverview';
@@ -39,6 +40,7 @@ const EMPTY_STATS = {
 function App() {
   const pathname = usePathname();
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isInterviewRoute = pathname === '/interview';
 
   // Supabase Auth session and server-verified admin status.
   const [session, setSession] = useState(null);
@@ -374,7 +376,9 @@ function App() {
   // Protected admin routes: /admin, /admin/reports, /admin/reports/:id, /admin/settings
   let activeRouteView;
 
-  if (isAdminRoute) {
+  if (isInterviewRoute) {
+    activeRouteView = <InterviewShowdown onNavigate={navigate} />;
+  } else if (isAdminRoute) {
     const checkingAccess = authLoading || adminCheckLoading;
 
     if (!isSupabaseConfigured || checkingAccess || !session || !isAdmin) {

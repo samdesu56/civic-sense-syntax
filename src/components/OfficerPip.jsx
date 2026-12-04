@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Award } from 'lucide-react';
 import officerPipImage from '../assets/officer-pip.png';
 import { pickNextComment } from '../data/officerPipComments';
+import { INTERVIEW_RECORD_EVENT, loadInterviewRecord } from '../utils/interviewStorage';
 
 const SPEECH_COOLDOWN_MS = 2000;
 const SPEECH_TIMEOUT_MS = 3000;
@@ -41,6 +43,22 @@ function OfficerPip({ forcedAnnouncement = null }) {
 
   const [activeComment, setActiveComment] = useState(null);
   const [bubbleKey, setBubbleKey] = useState(0);
+  const [employeeOfTheMonth, setEmployeeOfTheMonth] = useState(
+    () => loadInterviewRecord().employeeOfTheMonthUnlocked
+  );
+
+  useEffect(() => {
+    const syncReward = () => {
+      setEmployeeOfTheMonth(loadInterviewRecord().employeeOfTheMonthUnlocked);
+    };
+
+    window.addEventListener(INTERVIEW_RECORD_EVENT, syncReward);
+    window.addEventListener('storage', syncReward);
+    return () => {
+      window.removeEventListener(INTERVIEW_RECORD_EVENT, syncReward);
+      window.removeEventListener('storage', syncReward);
+    };
+  }, []);
 
   const showSpeechBubble = useCallback((comment, { updateCooldownTimestamp = true } = {}) => {
     if (!comment) return;
@@ -212,10 +230,18 @@ function OfficerPip({ forcedAnnouncement = null }) {
           draggable={false}
           className="h-auto w-20 select-none object-contain sm:w-24 md:w-28"
         />
-        <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#4E7DB1]/50 bg-[#191E27]/95 px-2.5 py-0.5 text-[11px] font-semibold tracking-tight text-[#EEF1F5] shadow-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#3E8E87]" aria-hidden="true" />
-          Officer Pip
-        </span>
+        <div className="mt-1 flex flex-wrap items-center justify-end gap-1">
+          {employeeOfTheMonth && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7A00]/70 bg-[#1F1E1E]/95 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-[#FFF0E2] shadow-sm">
+              <Award className="h-3 w-3 text-[#FF7A00]" aria-hidden="true" />
+              EMPLOYEE OF THE MONTH
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4E7DB1]/50 bg-[#191E27]/95 px-2.5 py-0.5 text-[11px] font-semibold tracking-tight text-[#EEF1F5] shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3E8E87]" aria-hidden="true" />
+            Officer Pip
+          </span>
+        </div>
       </div>
     </aside>
   );

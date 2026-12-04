@@ -59,6 +59,18 @@ function Footer({ onReportClick, onNavigate }) {
               </li>
               <li>
                 <a
+                  href="/interview"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/interview');
+                  }}
+                  className="text-[#FF7A00] transition-colors hover:text-[#FFF0E2]"
+                >
+                  Interview Showdown
+                </a>
+              </li>
+              <li>
+                <a
                   href="/admin"
                   onClick={(event) => {
                     event.preventDefault();

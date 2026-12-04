@@ -84,7 +84,78 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .officer-pip-enter,
-  .pip-bubble-enter {
+  .pip-bubble-enter,
+  .interview-shake,
+  .interview-flash-orange,
+  .interview-flash-red,
+  .interview-combo-pop {
     animation: none;
   }
+}
+
+@keyframes interview-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes interview-flash-orange {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 122, 0, 0);
+  }
+}
+
+@keyframes interview-flash-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes interview-combo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.interview-shake {
+  animation: interview-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.interview-flash-orange {
+  animation: interview-flash-orange 520ms ease-out both;
+}
+
+.interview-flash-red {
+  animation: interview-flash-red 520ms ease-out both;
+}
+
+.interview-combo-pop {
+  animation: interview-combo-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
