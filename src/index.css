@@ -183,8 +183,40 @@ dialog::backdrop {
   }
 }
 
+@keyframes pip-3d-neutral-settle {
+  0% {
+    transform: translate3d(0, -4px, 0) scale3d(0.96, 0.96, 1) rotateY(-8deg);
+  }
+  55% {
+    transform: translate3d(0, 1px, 4px) scale3d(1.02, 1.02, 1) rotateY(4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg);
+  }
+}
+
+@keyframes pip-3d-sad-droop {
+  0% {
+    transform: translate3d(0, -3px, 0) rotateX(0deg) rotateZ(0deg);
+  }
+  48% {
+    transform: translate3d(2px, 8px, -8px) rotateX(18deg) rotateZ(8deg) scale3d(0.96, 0.93, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) scale3d(1, 1, 1);
+  }
+}
+
 .pip-3d-enter-happy {
   animation: pip-3d-happy-bounce 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pip-3d-enter-neutral {
+  animation: pip-3d-neutral-settle 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pip-3d-enter-sad {
+  animation: pip-3d-sad-droop 760ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .pip-3d-enter-bored {
@@ -392,8 +424,36 @@ dialog::backdrop {
   }
 }
 
+@keyframes pip-idle-neutral-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 2px);
+  }
+}
+
+@keyframes pip-idle-sad-sigh {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(1px, 3px, -2px) rotateZ(2.2deg);
+  }
+}
+
 .pip-3d-idle-happy {
   animation: pip-idle-float 3s ease-in-out infinite;
+}
+
+.pip-3d-idle-neutral {
+  animation: pip-idle-neutral-breathe 3.6s ease-in-out infinite;
+}
+
+.pip-3d-idle-sad {
+  animation: pip-idle-sad-sigh 3.4s ease-in-out infinite;
 }
 
 .pip-3d-idle-bored {
@@ -478,11 +538,15 @@ dialog::backdrop {
   .pip-bubble-shake,
   .pip-badge-pop,
   .pip-3d-enter-happy,
+  .pip-3d-enter-neutral,
+  .pip-3d-enter-sad,
   .pip-3d-enter-bored,
   .pip-3d-enter-missed,
   .pip-3d-enter-annoyed,
   .pip-3d-enter-annoyed-escalated,
   .pip-3d-idle-happy,
+  .pip-3d-idle-neutral,
+  .pip-3d-idle-sad,
   .pip-3d-idle-bored,
   .pip-3d-idle-missed,
   .pip-3d-idle-annoyed,

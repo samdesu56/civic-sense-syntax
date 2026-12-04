@@ -4,33 +4,42 @@ import { PIP_MOODS } from '../data/officerPipComments';
 export const IDLE_TO_BORED_MS = 15_000;
 export const MISSED_YOU_DURATION_MS = 4_500;
 export const ANNOYED_COOLDOWN_MS = 6_000;
+export const CELEBRATION_DURATION_MS = 4_500;
 const BORED_ATTENTION_INTERVAL_MS = 9_500;
 const BORED_MOUSEMOVE_GRACE_MS = 650;
 const BORED_MOUSEMOVE_WAKE_DISTANCE_PX = 18;
 const MOUSEMOVE_RESET_THROTTLE_MS = 250;
 
 /**
- * State machine hook managing Officer Pip's 4 real-time moods:
- * - HAPPY (default, report submission, active recovery)
- * - BORED (15s inactivity across mousemove, keydown, scroll, click)
- * - MISSED YOU (returning to tab via document visibilitychange, ~4.5s)
- * - ANNOYED (chasing the runaway button; escalates at 2-3 chases; cools down in ~6s or when form filled)
+ * State machine hook managing Officer Pippa's live 3D moods:
+ * - Baseline moods synced continuously from Citizen Feedback Ledger average:
+ *     >= 4.0      -> HAPPY
+ *     3.0 - 3.99  -> NEUTRAL
+ *     < 3.0       -> SAD
+ * - Temporary interaction overrides (returning smoothly to baselineMood afterwards):
+ *     BORED       -> 15s inactivity across mousemove, keydown, scroll, click
+ *     MISSED YOU  -> returning to tab via document visibilitychange (~4.5s)
+ *     ANNOYED     -> chasing the runaway button; escalates at 2-3 chases; cools down in ~6s or form filled
+ *     HAPPY burst -> active civic report submission celebration
  */
-export function useOfficerPipMood({ onMoodEvent } = {}) {
+export function useOfficerPipMood({ baselineMood = PIP_MOODS.NEUTRAL, onMoodEvent } = {}) {
   const [moodState, setMoodState] = useState({
-    mood: PIP_MOODS.HAPPY,
+    mood: baselineMood,
     moodVersion: 0,
     annoyedLevel: 0,
     boredPulse: 0,
   });
 
-  const moodRef = useRef(PIP_MOODS.HAPPY);
+  const moodRef = useRef(baselineMood);
+  const baselineMoodRef = useRef(baselineMood);
+  const lastBaselineSyncedRef = useRef(baselineMood);
   const annoyedLevelRef = useRef(0);
   const onMoodEventRef = useRef(onMoodEvent);
 
   const idleTimerRef = useRef(null);
   const missedReturnTimerRef = useRef(null);
   const annoyedCooldownTimerRef = useRef(null);
+  const celebrationTimerRef = useRef(null);
   const boredIntervalRef = useRef(null);
 
   const wasHiddenRef = useRef(false);
@@ -63,9 +72,13 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
   }, []);
 
   const transitionToMood = useCallback(
-    (nextMood, { reason = 'state_change', annoyedLevel = 0, source = 'hero', forceRetrigger = false } = {}) => {
+    (
+      nextMood,
+      { reason = 'state_change', annoyedLevel = 0, source = 'hero', forceRetrigger = false } = {}
+    ) => {
       const previousMood = moodRef.current;
-      const shouldUpdate = forceRetrigger || previousMood !== nextMood || annoyedLevelRef.current !== annoyedLevel;
+      const shouldUpdate =
+        forceRetrigger || previousMood !== nextMood || annoyedLevelRef.current !== annoyedLevel;
       if (!shouldUpdate) return;
 
       moodRef.current = nextMood;
@@ -109,6 +122,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
 
       clearTimer(missedReturnTimerRef);
       clearTimer(annoyedCooldownTimerRef);
+      clearTimer(celebrationTimerRef);
       transitionToMood(PIP_MOODS.BORED, {
         reason: 'idle_timeout',
         annoyedLevel: 0,
@@ -133,6 +147,29 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
       }, BORED_ATTENTION_INTERVAL_MS);
     }, IDLE_TO_BORED_MS);
   }, [emitMoodEvent, transitionToMood]);
+
+  // Sync baseline mood live whenever the Citizen Feedback Ledger average crosses a threshold
+  useEffect(() => {
+    baselineMoodRef.current = baselineMood;
+    if (lastBaselineSyncedRef.current === baselineMood) return;
+    lastBaselineSyncedRef.current = baselineMood;
+
+    const timer = window.setTimeout(() => {
+      clearTimer(missedReturnTimerRef);
+      clearTimer(annoyedCooldownTimerRef);
+      clearTimer(celebrationTimerRef);
+      clearBoredInterval();
+      scheduleIdleTimer();
+
+      transitionToMood(baselineMood, {
+        reason: 'ledger_threshold_shift',
+        annoyedLevel: 0,
+        forceRetrigger: true,
+      });
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [baselineMood, scheduleIdleTimer, transitionToMood]);
 
   // Global inactivity & visibilitychange listeners
   useEffect(() => {
@@ -161,7 +198,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
           }
         }
 
-        transitionToMood(PIP_MOODS.HAPPY, {
+        transitionToMood(baselineMoodRef.current, {
           reason: 'recovered_from_bored',
           annoyedLevel: 0,
         });
@@ -197,6 +234,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
         wasHiddenRef.current = false;
         clearTimer(annoyedCooldownTimerRef);
         clearTimer(missedReturnTimerRef);
+        clearTimer(celebrationTimerRef);
         clearBoredInterval();
 
         transitionToMood(PIP_MOODS.MISSED_YOU, {
@@ -210,7 +248,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
         missedReturnTimerRef.current = window.setTimeout(() => {
           missedReturnTimerRef.current = null;
           if (moodRef.current === PIP_MOODS.MISSED_YOU) {
-            transitionToMood(PIP_MOODS.HAPPY, {
+            transitionToMood(baselineMoodRef.current, {
               reason: 'missed_you_settled',
               annoyedLevel: 0,
             });
@@ -234,6 +272,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
       clearTimer(idleTimerRef);
       clearTimer(missedReturnTimerRef);
       clearTimer(annoyedCooldownTimerRef);
+      clearTimer(celebrationTimerRef);
       clearBoredInterval();
     };
   }, [scheduleIdleTimer, transitionToMood]);
@@ -242,6 +281,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
     ({ attempt = 1, source = 'hero', surrendered = false } = {}) => {
       clearTimer(missedReturnTimerRef);
       clearTimer(annoyedCooldownTimerRef);
+      clearTimer(celebrationTimerRef);
       clearBoredInterval();
       scheduleIdleTimer();
 
@@ -257,7 +297,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
       annoyedCooldownTimerRef.current = window.setTimeout(() => {
         annoyedCooldownTimerRef.current = null;
         if (moodRef.current === PIP_MOODS.ANNOYED) {
-          transitionToMood(PIP_MOODS.HAPPY, {
+          transitionToMood(baselineMoodRef.current, {
             reason: 'annoyed_cooldown',
             annoyedLevel: 0,
           });
@@ -272,7 +312,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
     if (moodRef.current !== PIP_MOODS.ANNOYED) return;
 
     clearTimer(annoyedCooldownTimerRef);
-    transitionToMood(PIP_MOODS.HAPPY, {
+    transitionToMood(baselineMoodRef.current, {
       reason: 'form_filled',
       annoyedLevel: 0,
     });
@@ -281,6 +321,7 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
   const celebrateReportSubmitted = useCallback(() => {
     clearTimer(missedReturnTimerRef);
     clearTimer(annoyedCooldownTimerRef);
+    clearTimer(celebrationTimerRef);
     clearBoredInterval();
     scheduleIdleTimer();
 
@@ -289,20 +330,36 @@ export function useOfficerPipMood({ onMoodEvent } = {}) {
       annoyedLevel: 0,
       forceRetrigger: true,
     });
+
+    if (baselineMoodRef.current !== PIP_MOODS.HAPPY) {
+      celebrationTimerRef.current = window.setTimeout(() => {
+        celebrationTimerRef.current = null;
+        if (moodRef.current === PIP_MOODS.HAPPY && baselineMoodRef.current !== PIP_MOODS.HAPPY) {
+          transitionToMood(baselineMoodRef.current, {
+            reason: 'celebration_settled',
+            annoyedLevel: 0,
+          });
+        }
+      }, CELEBRATION_DURATION_MS);
+    }
   }, [scheduleIdleTimer, transitionToMood]);
 
   const pokeMascot = useCallback(() => {
     scheduleIdleTimer();
     if (moodRef.current === PIP_MOODS.BORED) {
-      transitionToMood(PIP_MOODS.HAPPY, {
+      transitionToMood(baselineMoodRef.current, {
         reason: 'recovered_from_bored',
         annoyedLevel: 0,
       });
       return;
     }
 
-    if (moodRef.current === PIP_MOODS.HAPPY) {
-      transitionToMood(PIP_MOODS.HAPPY, {
+    if (
+      moodRef.current === PIP_MOODS.HAPPY ||
+      moodRef.current === PIP_MOODS.NEUTRAL ||
+      moodRef.current === PIP_MOODS.SAD
+    ) {
+      transitionToMood(moodRef.current, {
         reason: 'mascot_poke',
         annoyedLevel: 0,
         forceRetrigger: true,

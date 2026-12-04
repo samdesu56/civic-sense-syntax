@@ -8,6 +8,7 @@ import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import ReportIssueModal from './components/ReportIssueModal';
 import OfficerPip from './components/OfficerPip';
+import FeedbackLedgerPage from './components/feedback/FeedbackLedgerPage';
 import InterviewShowdown from './components/interview/InterviewShowdown';
 import AdminAuthGate from './components/admin/AdminAuthGate';
 import AdminLayout from './components/admin/AdminLayout';
@@ -16,6 +17,11 @@ import AdminReports from './components/admin/AdminReports';
 import AdminReportDetail from './components/admin/AdminReportDetail';
 import AdminSettings from './components/admin/AdminSettings';
 import { CATEGORY_TITLE_MAP } from './data/civicData';
+import {
+  computeFeedbackStats,
+  createLiveFeedbackEntry,
+  getInitialDecodedFeedbackLedger,
+} from './utils/feedbackLedger';
 import {
   createCitizenReport,
   fetchPublicStats,
@@ -40,6 +46,7 @@ function App() {
   const pathname = usePathname();
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
   const isInterviewRoute = pathname === '/interview';
+  const isFeedbackRoute = pathname === '/feedback';
 
   // Supabase Auth session and server-verified admin status.
   const [session, setSession] = useState(null);
@@ -75,6 +82,12 @@ function App() {
   const [runawayEvent, setRunawayEvent] = useState(null);
   const [formFilledSignal, setFormFilledSignal] = useState(0);
   const [reportSubmittedSignal, setReportSubmittedSignal] = useState(0);
+  const [feedbackEntries, setFeedbackEntries] = useState(() =>
+    getInitialDecodedFeedbackLedger()
+  );
+
+  const feedbackStats = computeFeedbackStats(feedbackEntries);
+  const hasCustomFeedback = feedbackEntries.some((entry) => !entry.isLegacy);
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -368,6 +381,17 @@ function App() {
     setFormFilledSignal((prev) => prev + 1);
   };
 
+  const handleAddFeedback = ({ rating, comment, seed }) => {
+    const newEntry = createLiveFeedbackEntry({ rating, comment, seed });
+    setFeedbackEntries((prev) =>
+      [newEntry, ...prev].sort((a, b) => b.unixTimestamp - a.unixTimestamp)
+    );
+  };
+
+  const handleResetFeedbackLedger = () => {
+    setFeedbackEntries(getInitialDecodedFeedbackLedger());
+  };
+
   const visibleCitizenReports = currentUserId ? citizenReports : [];
   const citizenReportsLoading = Boolean(
     supabase && currentUserId && !isAdminRoute && citizenReportsMeta.loadedForUserId !== currentUserId
@@ -402,6 +426,43 @@ function App() {
 
   if (isInterviewRoute) {
     activeRouteView = <InterviewShowdown onNavigate={navigate} />;
+  } else if (isFeedbackRoute) {
+    activeRouteView = (
+      <div className="flex min-h-dvh flex-col bg-[#111318] text-[#EEF1F5]">
+        <Navbar
+          pathname={pathname}
+          ledgerAverage={feedbackStats.average}
+          session={session}
+          onSignInWithGoogle={handleCitizenGoogleSignIn}
+          onSignOut={handleSignOut}
+          onReportClick={openReportModal}
+          onNavigate={navigate}
+        />
+
+        <main id="main-content" className="flex-1">
+          <FeedbackLedgerPage
+            entries={feedbackEntries}
+            stats={feedbackStats}
+            hasCustomEntries={hasCustomFeedback}
+            onAddFeedback={handleAddFeedback}
+            onResetLedger={handleResetFeedbackLedger}
+            onNavigate={navigate}
+          />
+        </main>
+
+        <Footer pathname={pathname} onReportClick={openReportModal} onNavigate={navigate} />
+
+        <ReportIssueModal
+          isOpen={isReportModalOpen}
+          session={session}
+          onSignInWithGoogle={handleCitizenGoogleSignIn}
+          onClose={closeReportModal}
+          onSubmitReport={handleAddReport}
+          onRunawayChase={handleModalRunawayChase}
+          onRequiredFieldsFilled={handleRequiredFieldsFilled}
+        />
+      </div>
+    );
   } else if (isAdminRoute) {
     const checkingAccess = authLoading || adminCheckLoading;
 
@@ -482,6 +543,8 @@ function App() {
     activeRouteView = (
       <div className="flex min-h-dvh flex-col bg-[#111318] text-[#EEF1F5]">
         <Navbar
+          pathname={pathname}
+          ledgerAverage={feedbackStats.average}
           session={session}
           onSignInWithGoogle={handleCitizenGoogleSignIn}
           onSignOut={handleSignOut}
@@ -515,7 +578,7 @@ function App() {
           <AboutSection />
         </main>
 
-        <Footer onReportClick={openReportModal} onNavigate={navigate} />
+        <Footer pathname={pathname} onReportClick={openReportModal} onNavigate={navigate} />
 
         <ReportIssueModal
           isOpen={isReportModalOpen}
@@ -537,6 +600,8 @@ function App() {
         runawayEvent={runawayEvent}
         formFilledSignal={formFilledSignal}
         reportSubmittedSignal={reportSubmittedSignal}
+        ledgerAverage={feedbackStats.average}
+        onNavigate={navigate}
       />
     </>
   );

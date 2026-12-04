@@ -1,7 +1,18 @@
 import { Landmark } from 'lucide-react';
 import { ISSUE_CATEGORIES } from '../data/civicData';
 
-function Footer({ onReportClick, onNavigate }) {
+function Footer({ pathname = '/', onReportClick, onNavigate }) {
+  const handleSectionLink = (event, href) => {
+    if (pathname !== '/') {
+      event.preventDefault();
+      onNavigate('/');
+      const targetId = href.replace(/^#/, '');
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+  };
+
   return (
     <footer className="bg-[#191E27] text-[#98A3B3]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -29,23 +40,51 @@ function Footer({ onReportClick, onNavigate }) {
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href="#overview" className="transition-colors hover:text-[#EEF1F5]">
+                <a
+                  href="#overview"
+                  onClick={(event) => handleSectionLink(event, '#overview')}
+                  className="transition-colors hover:text-[#EEF1F5]"
+                >
                   Overview
                 </a>
               </li>
               <li>
-                <a href="#recent-reports" className="transition-colors hover:text-[#EEF1F5]">
+                <a
+                  href="#recent-reports"
+                  onClick={(event) => handleSectionLink(event, '#recent-reports')}
+                  className="transition-colors hover:text-[#EEF1F5]"
+                >
                   Reports
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="transition-colors hover:text-[#EEF1F5]">
+                <a
+                  href="#how-it-works"
+                  onClick={(event) => handleSectionLink(event, '#how-it-works')}
+                  className="transition-colors hover:text-[#EEF1F5]"
+                >
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#about" className="transition-colors hover:text-[#EEF1F5]">
+                <a
+                  href="#about"
+                  onClick={(event) => handleSectionLink(event, '#about')}
+                  className="transition-colors hover:text-[#EEF1F5]"
+                >
                   About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/feedback"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate('/feedback');
+                  }}
+                  className="text-[#8DD1CA] transition-colors hover:text-[#EEF1F5]"
+                >
+                  Citizen Feedback Ledger
                 </a>
               </li>
               <li>

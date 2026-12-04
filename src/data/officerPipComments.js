@@ -1,7 +1,9 @@
 export const PIP_MOODS = {
   HAPPY: 'HAPPY',
+  NEUTRAL: 'NEUTRAL',
   BORED: 'BORED',
   MISSED_YOU: 'MISSED YOU',
+  SAD: 'SAD',
   ANNOYED: 'ANNOYED',
 };
 
@@ -10,9 +12,23 @@ export const MOOD_META = {
     label: 'HAPPY',
     shortTag: 'On Patrol',
     accentHex: '#3E8E87',
-    glowRgba: 'rgba(62, 142, 135, 0.35)',
+    glowRgba: 'rgba(62, 142, 135, 0.38)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(52, 211, 153, 0.35) 0%, rgba(16, 185, 129, 0.14) 100%)',
     badgeClasses: 'border-[#3E8E87]/60 bg-[#122629]/95 text-[#8BE4DB]',
     dotClasses: 'bg-[#34D399]',
+    bubbleBorderClasses: 'border-[#3E8E87]/60',
+    tailBorderClasses: 'border-[#3E8E87]/60',
+  },
+  [PIP_MOODS.NEUTRAL]: {
+    label: 'NEUTRAL',
+    shortTag: 'Civic Monitor',
+    accentHex: '#4E7DB1',
+    glowRgba: 'rgba(78, 125, 177, 0.34)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(116, 163, 212, 0.38) 0%, rgba(78, 125, 177, 0.16) 100%)',
+    badgeClasses: 'border-[#4E7DB1]/60 bg-[#16202E]/95 text-[#A7C8EC]',
+    dotClasses: 'bg-[#74A3D4]',
     bubbleBorderClasses: 'border-[#4E7DB1]/55',
     tailBorderClasses: 'border-[#4E7DB1]/55',
   },
@@ -21,6 +37,8 @@ export const MOOD_META = {
     shortTag: 'Idle Alert',
     accentHex: '#D99B38',
     glowRgba: 'rgba(217, 155, 56, 0.3)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(251, 191, 36, 0.25) 0%, rgba(180, 83, 9, 0.12) 100%)',
     badgeClasses: 'border-amber-400/50 bg-[#252016]/95 text-amber-200',
     dotClasses: 'bg-amber-400',
     bubbleBorderClasses: 'border-amber-400/50',
@@ -31,16 +49,32 @@ export const MOOD_META = {
     shortTag: 'Welcome Back',
     accentHex: '#E06BA8',
     glowRgba: 'rgba(224, 107, 168, 0.38)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(244, 114, 182, 0.36) 0%, rgba(192, 132, 252, 0.16) 100%)',
     badgeClasses: 'border-pink-400/55 bg-[#291727]/95 text-pink-200',
     dotClasses: 'bg-pink-400',
     bubbleBorderClasses: 'border-pink-400/55',
     tailBorderClasses: 'border-pink-400/55',
+  },
+  [PIP_MOODS.SAD]: {
+    label: 'SAD',
+    shortTag: 'Civic Apology',
+    accentHex: '#60A5FA',
+    glowRgba: 'rgba(96, 165, 250, 0.36)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(96, 165, 250, 0.42) 0%, rgba(251, 113, 133, 0.24) 100%)',
+    badgeClasses: 'border-sky-400/55 bg-[#152033]/95 text-sky-200',
+    dotClasses: 'bg-sky-400',
+    bubbleBorderClasses: 'border-sky-400/55',
+    tailBorderClasses: 'border-sky-400/55',
   },
   [PIP_MOODS.ANNOYED]: {
     label: 'ANNOYED',
     shortTag: 'Civic Warning',
     accentHex: '#EA5858',
     glowRgba: 'rgba(234, 88, 88, 0.42)',
+    visorGradient:
+      'linear-gradient(180deg, rgba(244, 63, 94, 0.4) 0%, rgba(249, 115, 22, 0.2) 100%)',
     badgeClasses: 'border-rose-500/60 bg-[#2A161A]/95 text-rose-200',
     dotClasses: 'bg-rose-500',
     bubbleBorderClasses: 'border-rose-500/55',
@@ -72,7 +106,11 @@ export const MOOD_COMMENTS = {
     reportSubmitted: [
       'Report logged and stamped! You just made this ward a little safer.',
       'Gold-star citizenship right there! Dispatching that to the civic queue.',
-      'Case filed in record time! Officer Pip salutes you, citizen.',
+      'Case filed in record time! Officer Pippa salutes you, citizen.',
+    ],
+    ledgerShift: [
+      'Ledger crossed 4.0★! Ears perked — civic satisfaction is soaring!',
+      'Above 4.0★ in the Citizen Feedback Ledger! Patrol morale is at 100%!',
     ],
     actions: {
       click: [
@@ -99,6 +137,92 @@ export const MOOD_COMMENTS = {
         'Evidence collected. Excellent civic work!',
         'Copied straight to the case file — don’t lose that reference!',
         'Reference secured. Maintenance dispatch will love this.',
+      ],
+    },
+  },
+
+  [PIP_MOODS.NEUTRAL]: {
+    greeting: 'Civic monitor steady at 3.8★ — one great fix away from 4.0★!',
+    enter: [
+      'Civic monitor steady — ears level and keeping watch on the ward.',
+      'Satisfaction sits in the 3.0–3.99★ zone. Let’s push it past 4.0★!',
+      'Steady patrol mode active. Reviewing citizen telemetry on my visor.',
+    ],
+    ledgerShift: [
+      'Citizen Ledger settled into the 3.0–3.99★ zone — switching to steady monitor mode.',
+      'Rating balanced in the 3-star band. Room to impress the ward!',
+    ],
+    recoveryFromBored: [
+      'Back on the monitor! Let’s see if we can lift the Ledger past 4.0★.',
+      'Sensor movement detected! Resuming steady civic patrol.',
+    ],
+    recoveryFromAnnoyed: [
+      'Alright, deep breath — returning to calm civic-monitor duty.',
+      'Fields look solid. Back to steady patrol.',
+    ],
+    actions: {
+      click: [
+        'Logged on the civic monitor. Steady progress counts!',
+        'Click registered. Keeping the ward running smoothly.',
+      ],
+      scroll: [
+        'Scanning the ward report feed — steady ears, sharp visor.',
+        'Monitoring infrastructure updates top to bottom.',
+      ],
+      typing: [
+        'Clear details help push our civic score past 4.0★.',
+        'Good input — logging coordinates into the patrol ledger.',
+      ],
+      hover: [
+        'Civic visor locked on. Inspecting the evidence calmly.',
+        'Officer Pippa monitoring the portal in steady mode.',
+      ],
+      copy: [
+        'Reference copied to the civic monitor log.',
+        'Evidence archived cleanly. Carry on, citizen.',
+      ],
+    },
+  },
+
+  [PIP_MOODS.SAD]: {
+    greeting: 'Ledger dropped under 3.0★... we promise to patch those potholes faster!',
+    enter: [
+      'Under 3.0★?! My ears are drooping — we owe this ward faster repairs!',
+      'Citizen satisfaction dipped below 3.0★... deploying emergency civic apologies!',
+      'Ouch — the Feedback Ledger hurts my bunny pride. Let’s fix this ward together!',
+    ],
+    ledgerShift: [
+      'Citizen Ledger fell below 3.0★! Drooping ears & dispatching emergency apologies!',
+      'Satisfaction under 3.0★... Officer Pippa is officially in dramatic apology mode!',
+    ],
+    recoveryFromBored: [
+      'Oh, you’re here! Please help us bring the Ledger back above 3.0★...',
+      'At least you didn’t abandon me too while ratings are down...',
+    ],
+    recoveryFromAnnoyed: [
+      'Okay, I’m not mad — just disappointed in our ward rating right now...',
+      'Thanks for filling it in... maybe this report will lift our score.',
+    ],
+    actions: {
+      click: [
+        'Every click gives me hope we can climb back above 3.0★...',
+        'Noted with a heavy heart and a very soggy clipboard.',
+      ],
+      scroll: [
+        'Scrolling past our low rating... I promise the repair crews are trying!',
+        'Checking every corner of the ward to see what went wrong.',
+      ],
+      typing: [
+        'Thank you for writing in — honest feedback helps us earn back your trust!',
+        'Taking notes very seriously right now. We’ll do better!',
+      ],
+      hover: [
+        'Go ahead, inspect everything... we’re working overtime to improve.',
+        'My visor is misty, but I’m still here to help.',
+      ],
+      copy: [
+        'Case reference copied. Promise we’ll make this right, citizen.',
+        'Archived for urgent Ward HQ review.',
       ],
     },
   },

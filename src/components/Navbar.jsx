@@ -9,6 +9,8 @@ const NAV_LINKS = [
 ];
 
 function Navbar({
+  pathname = '/',
+  ledgerAverage = 3.8,
   session,
   onSignInWithGoogle,
   onSignOut,
@@ -16,14 +18,29 @@ function Navbar({
   onNavigate,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isFeedbackActive = pathname === '/feedback';
 
-  const handleMobileLinkClick = () => {
+  const handleSectionLinkClick = (event, href) => {
     setMobileMenuOpen(false);
+    if (pathname !== '/') {
+      event.preventDefault();
+      onNavigate('/');
+      const targetId = href.replace(/^#/, '');
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
   };
 
   const handleMobileReportClick = () => {
     setMobileMenuOpen(false);
     onReportClick();
+  };
+
+  const handleFeedbackClick = (event) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate('/feedback');
   };
 
   const handleAdminClick = (event) => {
@@ -54,6 +71,7 @@ function Navbar({
         {/* CivicSense Branding */}
         <a
           href="#overview"
+          onClick={(event) => handleSectionLinkClick(event, '#overview')}
           className="inline-flex items-center gap-3 text-[#EEF1F5] transition-opacity hover:opacity-85"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[#4E7DB1]/50 bg-[#202936] text-[#8AB4E1]">
@@ -76,12 +94,30 @@ function Navbar({
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(event) => handleSectionLinkClick(event, link.href)}
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[#EEF1F5]"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/feedback"
+                onClick={handleFeedbackClick}
+                aria-current={isFeedbackActive ? 'page' : undefined}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 py-1 transition-colors ${
+                  isFeedbackActive
+                    ? 'bg-[#3E8E87]/20 text-[#8BE4DB]'
+                    : 'text-[#8DD1CA] hover:text-[#EEF1F5]'
+                }`}
+              >
+                <span>Feedback Ledger</span>
+                <span className="rounded bg-[#191E27] px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                  {Number(ledgerAverage).toFixed(1)}★
+                </span>
+              </a>
+            </li>
             <li>
               <a
                 href="/interview"
@@ -171,13 +207,30 @@ function Navbar({
               <li key={link.href}>
                 <a
                   href={link.href}
-                  onClick={handleMobileLinkClick}
+                  onClick={(event) => handleSectionLinkClick(event, link.href)}
                   className="flex min-h-11 items-center rounded-md px-3 transition-colors hover:bg-[#202936] hover:text-[#EEF1F5]"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/feedback"
+                onClick={handleFeedbackClick}
+                aria-current={isFeedbackActive ? 'page' : undefined}
+                className={`flex min-h-11 items-center justify-between rounded-md px-3 transition-colors ${
+                  isFeedbackActive
+                    ? 'bg-[#202936] text-[#8BE4DB]'
+                    : 'text-[#8DD1CA] hover:bg-[#202936] hover:text-[#EEF1F5]'
+                }`}
+              >
+                <span>Citizen Feedback Ledger</span>
+                <span className="rounded bg-[#111318] px-2 py-0.5 font-mono text-xs font-bold text-amber-300">
+                  {Number(ledgerAverage).toFixed(1)}★
+                </span>
+              </a>
+            </li>
             <li>
               <a
                 href="/interview"

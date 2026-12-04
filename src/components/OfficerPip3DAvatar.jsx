@@ -147,10 +147,14 @@ function OfficerPip3DAvatar({
 
   // Mood-specific 3D transition class (re-triggered via key on moodVersion change)
   let transitionClass = 'pip-3d-enter-happy';
-  if (mood === PIP_MOODS.BORED) {
+  if (mood === PIP_MOODS.NEUTRAL) {
+    transitionClass = 'pip-3d-enter-neutral';
+  } else if (mood === PIP_MOODS.BORED) {
     transitionClass = 'pip-3d-enter-bored';
   } else if (mood === PIP_MOODS.MISSED_YOU) {
     transitionClass = 'pip-3d-enter-missed';
+  } else if (mood === PIP_MOODS.SAD) {
+    transitionClass = 'pip-3d-enter-sad';
   } else if (mood === PIP_MOODS.ANNOYED) {
     transitionClass = isEscalatedAnnoyed
       ? 'pip-3d-enter-annoyed-escalated'
@@ -159,18 +163,26 @@ function OfficerPip3DAvatar({
 
   // Mood-specific continuous idle motion class
   let idleClass = 'pip-3d-idle-happy';
-  if (mood === PIP_MOODS.BORED) {
+  if (mood === PIP_MOODS.NEUTRAL) {
+    idleClass = 'pip-3d-idle-neutral';
+  } else if (mood === PIP_MOODS.BORED) {
     idleClass = 'pip-3d-idle-bored';
   } else if (mood === PIP_MOODS.MISSED_YOU) {
     idleClass = 'pip-3d-idle-missed';
+  } else if (mood === PIP_MOODS.SAD) {
+    idleClass = 'pip-3d-idle-sad';
   } else if (mood === PIP_MOODS.ANNOYED) {
     idleClass = isEscalatedAnnoyed ? 'pip-3d-idle-annoyed-max' : 'pip-3d-idle-annoyed';
   }
 
   // Mood-specific static posture tilt layered beneath cursor tilt
   let moodPostureTransform = 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
-  if (mood === PIP_MOODS.BORED) {
+  if (mood === PIP_MOODS.NEUTRAL) {
+    moodPostureTransform = 'rotateX(2deg) rotateY(0deg) rotateZ(0deg)';
+  } else if (mood === PIP_MOODS.BORED) {
     moodPostureTransform = 'rotateX(11deg) rotateY(-8deg) rotateZ(-6deg) translateY(3px)';
+  } else if (mood === PIP_MOODS.SAD) {
+    moodPostureTransform = 'rotateX(14deg) rotateY(4deg) rotateZ(5deg) translateY(4px)';
   } else if (mood === PIP_MOODS.ANNOYED) {
     moodPostureTransform = isMaxAnnoyed
       ? 'rotateX(-10deg) rotateY(4deg) rotateZ(-4deg) scale3d(1.04, 1.04, 1.04)'
@@ -184,9 +196,15 @@ function OfficerPip3DAvatar({
   // Articulated bunny ear angles by mood
   let leftEarTransform = 'translate3d(0, 0, -10px) rotateZ(-14deg) rotateX(6deg)';
   let rightEarTransform = 'translate3d(0, 0, -10px) rotateZ(14deg) rotateX(6deg)';
-  if (mood === PIP_MOODS.BORED) {
+  if (mood === PIP_MOODS.NEUTRAL) {
+    leftEarTransform = 'translate3d(0, 1px, -10px) rotateZ(-19deg) rotateX(8deg)';
+    rightEarTransform = 'translate3d(0, 1px, -10px) rotateZ(19deg) rotateX(8deg)';
+  } else if (mood === PIP_MOODS.BORED) {
     leftEarTransform = 'translate3d(-3px, 10px, -10px) rotateZ(-54deg) rotateX(18deg)';
     rightEarTransform = 'translate3d(3px, 12px, -10px) rotateZ(58deg) rotateX(18deg)';
+  } else if (mood === PIP_MOODS.SAD) {
+    leftEarTransform = 'translate3d(-4px, 13px, -10px) rotateZ(-62deg) rotateX(22deg)';
+    rightEarTransform = 'translate3d(4px, 13px, -10px) rotateZ(62deg) rotateX(22deg)';
   } else if (mood === PIP_MOODS.MISSED_YOU) {
     leftEarTransform = 'translate3d(0, -3px, -8px) rotateZ(-7deg) rotateX(-6deg)';
     rightEarTransform = 'translate3d(0, -3px, -8px) rotateZ(7deg) rotateX(-6deg)';
@@ -571,6 +589,26 @@ function OfficerPip3DAvatar({
                   </g>
 
                   {/* BORED Heavy Half-Closed Droopy Eyelids */}
+                  {mood === PIP_MOODS.NEUTRAL && (
+                    <path
+                      d="M32 50.5 Q40 53.5 48 50.5"
+                      fill="none"
+                      stroke="#3B3540"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  )}
+
+                  {mood === PIP_MOODS.SAD && (
+                    <path
+                      d="M31 55.5 Q40 48.5 49 55.5"
+                      fill="none"
+                      stroke="#3A2838"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                  )}
+
                   {mood === PIP_MOODS.BORED && (
                     <>
                       <path
@@ -614,24 +652,38 @@ function OfficerPip3DAvatar({
                     </>
                   )}
 
-                  {/* MISSED YOU Cute Glistening Tear Rim */}
-                  {mood === PIP_MOODS.MISSED_YOU && (
+                  {/* MISSED YOU / SAD Glistening Tear Rim */}
+                  {(mood === PIP_MOODS.MISSED_YOU || mood === PIP_MOODS.SAD) && (
                     <>
                       <path
                         d="M18 39 Q26 43 34 39"
                         fill="none"
                         stroke="#7DD3FC"
-                        strokeWidth="2.2"
+                        strokeWidth={mood === PIP_MOODS.SAD ? '2.6' : '2.2'}
                         strokeLinecap="round"
-                        opacity="0.9"
+                        opacity="0.92"
                       />
                       <path
                         d="M46 39 Q54 43 62 39"
                         fill="none"
                         stroke="#7DD3FC"
-                        strokeWidth="2.2"
+                        strokeWidth={mood === PIP_MOODS.SAD ? '2.6' : '2.2'}
                         strokeLinecap="round"
-                        opacity="0.9"
+                        opacity="0.92"
+                      />
+                    </>
+                  )}
+
+                  {/* SAD Teardrop Beads */}
+                  {mood === PIP_MOODS.SAD && (
+                    <>
+                      <path
+                        d="M19 42 C17 45 17 48 19.5 48 C22 48 22 45 19 42 Z"
+                        fill="#60A5FA"
+                      />
+                      <path
+                        d="M61 42 C58 45 58 48 60.5 48 C63 48 63 45 61 42 Z"
+                        fill="#60A5FA"
                       />
                     </>
                   )}
@@ -654,6 +706,64 @@ function OfficerPip3DAvatar({
                         strokeLinecap="round"
                       />
                     </>
+                  )}
+
+                  {mood === PIP_MOODS.NEUTRAL && (
+                    <>
+                      <path
+                        d="M17 20.5 Q26 18.5 34.5 20"
+                        fill="none"
+                        stroke="#494F5E"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M45.5 20 Q54 18.5 63 20.5"
+                        fill="none"
+                        stroke="#494F5E"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      />
+                    </>
+                  )}
+
+                  {mood === PIP_MOODS.SAD && (
+                    <>
+                      <path
+                        d="M16 24 Q25 19.5 35 17"
+                        fill="none"
+                        stroke="#494F5E"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M45 17 Q55 19.5 64 24"
+                        fill="none"
+                        stroke="#494F5E"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </>
+                  )}
+
+                  {mood === PIP_MOODS.NEUTRAL && (
+                    <path
+                      d="M32 50.5 Q40 53.5 48 50.5"
+                      fill="none"
+                      stroke="#3B3540"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  )}
+
+                  {mood === PIP_MOODS.SAD && (
+                    <path
+                      d="M31 55.5 Q40 48.5 49 55.5"
+                      fill="none"
+                      stroke="#3A2838"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
                   )}
 
                   {mood === PIP_MOODS.BORED && (
@@ -727,6 +837,26 @@ function OfficerPip3DAvatar({
                       <rect x="37.2" y="48.5" width="2.4" height="2.4" rx="0.6" fill="#FFFFFF" />
                       <rect x="40.4" y="48.5" width="2.4" height="2.4" rx="0.6" fill="#FFFFFF" />
                     </g>
+                  )}
+
+                  {mood === PIP_MOODS.NEUTRAL && (
+                    <path
+                      d="M32 50.5 Q40 53.5 48 50.5"
+                      fill="none"
+                      stroke="#3B3540"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  )}
+
+                  {mood === PIP_MOODS.SAD && (
+                    <path
+                      d="M31 55.5 Q40 48.5 49 55.5"
+                      fill="none"
+                      stroke="#3A2838"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
                   )}
 
                   {mood === PIP_MOODS.BORED && (
@@ -816,12 +946,13 @@ function OfficerPip3DAvatar({
                 <div className="absolute bottom-1 left-1 h-1 w-2.5 rounded-xs bg-[#E7C675]" />
               </div>
 
-              {/* Curved Cap Visor */}
+              {/* Curved Cap Visor + Mood-Tinted 3D Holographic Visor Lens */}
               <div
-                className="-mt-1.5 h-2.5 w-[56px] rounded-b-full border-b border-white/20 shadow-md sm:w-[62px]"
+                className="-mt-1.5 h-2.5 w-[56px] rounded-b-full border-b border-white/25 shadow-md transition-all duration-500 sm:w-[62px]"
                 style={{
                   transform: 'translateZ(6px) rotateX(24deg)',
-                  background: 'linear-gradient(180deg, #1E2C47 0%, #111A2D 100%)',
+                  background: `${moodMeta.visorGradient}, linear-gradient(180deg, #1E2C47 0%, #111A2D 100%)`,
+                  boxShadow: `0 2px 10px ${moodMeta.glowRgba}`,
                 }}
               />
 
@@ -861,6 +992,43 @@ function OfficerPip3DAvatar({
                     }}
                   >
                     ✨
+                  </span>
+                </>
+              )}
+
+              {mood === PIP_MOODS.NEUTRAL && (
+                <span
+                  className="pip-float-prop absolute right-0 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-sky-200/45 text-[11px] shadow-lg"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 30% 30%, #93C5FD 0%, #4E7DB1 65%, #1E3A5F 100%)',
+                    boxShadow: '0 4px 12px rgba(78, 125, 177, 0.45)',
+                  }}
+                >
+                  📋
+                </span>
+              )}
+
+              {mood === PIP_MOODS.SAD && (
+                <>
+                  <span
+                    className="pip-float-zzz absolute right-0 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-sky-200/55 text-xs shadow-lg"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 30% 30%, #BAE6FD 0%, #3B82F6 68%, #1D4ED8 100%)',
+                      boxShadow: '0 4px 12px rgba(59, 130, 246, 0.5)',
+                    }}
+                  >
+                    💧
+                  </span>
+                  <span
+                    className="pip-float-prop absolute left-0 top-5 flex h-5 w-5 items-center justify-center rounded-full border border-rose-200/50 text-[10px] shadow-md"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 30% 30%, #FDA4AF 0%, #FB7185 75%)',
+                    }}
+                  >
+                    !
                   </span>
                 </>
               )}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Award } from 'lucide-react';
+import { Award, Star } from 'lucide-react';
 import OfficerPip3DAvatar from './OfficerPip3DAvatar';
 import {
   MOOD_COMMENTS,
@@ -9,6 +9,7 @@ import {
   pickMoodComment,
 } from '../data/officerPipComments';
 import { useOfficerPipMood } from '../hooks/useOfficerPipMood';
+import { getBaselineMoodFromAverage } from '../utils/feedbackLedger';
 import { INTERVIEW_RECORD_EVENT, loadInterviewRecord } from '../utils/interviewStorage';
 
 const SPEECH_COOLDOWN_MS = 2000;
@@ -44,7 +45,10 @@ function OfficerPip({
   runawayEvent = null,
   formFilledSignal = 0,
   reportSubmittedSignal = 0,
+  ledgerAverage = 3.8,
+  onNavigate = null,
 }) {
+  const baselineMood = getBaselineMoodFromAverage(ledgerAverage);
   const widgetRef = useRef(null);
   const lastCommentRef = useRef('');
   const lastSpokenAtRef = useRef(0);
@@ -58,7 +62,7 @@ function OfficerPip({
   const lastFormFilledRef = useRef(formFilledSignal);
   const lastReportSubmittedRef = useRef(reportSubmittedSignal);
 
-  const activeMoodRef = useRef(PIP_MOODS.HAPPY);
+  const activeMoodRef = useRef(baselineMood);
 
   const [activeComment, setActiveComment] = useState(null);
   const [bubbleKey, setBubbleKey] = useState(0);
@@ -185,7 +189,7 @@ function OfficerPip({
 
       if (reason === 'recovered_from_bored') {
         const line = pickMoodComment({
-          mood: PIP_MOODS.HAPPY,
+          mood: nextMood,
           category: 'recoveryFromBored',
           lastComment: lastCommentRef.current,
         });
@@ -199,7 +203,7 @@ function OfficerPip({
 
       if (reason === 'form_filled') {
         const line = pickMoodComment({
-          mood: PIP_MOODS.HAPPY,
+          mood: nextMood,
           category: 'recoveryFromAnnoyed',
           lastComment: lastCommentRef.current,
         });
@@ -207,6 +211,20 @@ function OfficerPip({
           updateCooldownTimestamp: true,
           durationMs: SPEECH_TIMEOUT_MS,
           shake: false,
+        });
+        return;
+      }
+
+      if (reason === 'ledger_threshold_shift') {
+        const line = pickMoodComment({
+          mood: nextMood,
+          category: 'ledgerShift',
+          lastComment: lastCommentRef.current,
+        });
+        showSpeechBubble(line, {
+          updateCooldownTimestamp: true,
+          durationMs: PRIORITY_SPEECH_TIMEOUT_MS,
+          shake: nextMood === PIP_MOODS.SAD,
         });
         return;
       }
@@ -227,7 +245,7 @@ function OfficerPip({
 
       if (reason === 'mascot_poke') {
         const line = pickMoodComment({
-          mood: PIP_MOODS.HAPPY,
+          mood: nextMood,
           category: 'enter',
           lastComment: lastCommentRef.current,
         });
@@ -249,7 +267,7 @@ function OfficerPip({
     coolDownFromFormFilled,
     celebrateReportSubmitted,
     pokeMascot,
-  } = useOfficerPipMood({ onMoodEvent: handleMoodEvent });
+  } = useOfficerPipMood({ baselineMood, onMoodEvent: handleMoodEvent });
 
   useEffect(() => {
     activeMoodRef.current = mood;
@@ -280,11 +298,14 @@ function OfficerPip({
     [showSpeechBubble]
   );
 
-  // Brief patrol greeting on initial mount without blocking the first user interaction.
+  // Brief patrol greeting on initial mount reflecting synced baseline mood.
   useEffect(() => {
     const initialTimer = window.setTimeout(() => {
       if (lastSpokenAtRef.current === 0) {
-        showSpeechBubble(MOOD_COMMENTS[PIP_MOODS.HAPPY].greeting, {
+        const initialGreeting =
+          MOOD_COMMENTS[activeMoodRef.current]?.greeting ||
+          MOOD_COMMENTS[PIP_MOODS.HAPPY].greeting;
+        showSpeechBubble(initialGreeting, {
           updateCooldownTimestamp: false,
           durationMs: SPEECH_TIMEOUT_MS,
         });
@@ -506,8 +527,20 @@ function OfficerPip({
                 EMPLOYEE OF THE MONTH
               </span>
             )}
+            <button
+              type="button"
+              onClick={() => onNavigate?.('/feedback')}
+              title="Open Citizen Feedback Ledger — drives Officer Pippa's baseline mood"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-[#111318]/95 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-[#CBD3DF] shadow-sm transition-colors hover:border-[#74A3D4]/60 hover:text-white"
+            >
+              <Star
+                className="h-2.5 w-2.5 fill-amber-400 text-amber-400"
+                aria-hidden="true"
+              />
+              <span>Ledger Avg: {Number(ledgerAverage).toFixed(1)}★</span>
+            </button>
             <span className="inline-flex items-center gap-1 rounded-full border border-[#4E7DB1]/40 bg-[#191E27]/95 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-[#CBD3DF] shadow-sm">
-              Officer Pip
+              Officer Pippa
             </span>
           </div>
         </div>
