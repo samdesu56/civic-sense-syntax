@@ -12,6 +12,8 @@ import {
   Settings,
   X,
 } from 'lucide-react';
+import EraBanner from '../EraBanner';
+import TimeMachineSwitch from '../TimeMachineSwitch';
 
 function AdminLayout({
   pathname,
@@ -233,7 +235,7 @@ function AdminLayout({
 
       {/* Main Content Shell */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/10 bg-[#111318]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="tm-takeover-navbar sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/10 bg-[#111318]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -252,9 +254,7 @@ function AdminLayout({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-md border border-white/10 bg-[#191E27] px-2.5 py-1 text-xs text-[#98A3B3] sm:inline-block">
-              Local Session State
-            </span>
+            <TimeMachineSwitch compact className="hidden sm:inline-flex" />
             <a
               href="/"
               onClick={handleCitizenPortalClick}
@@ -264,8 +264,15 @@ function AdminLayout({
             </a>
           </div>
         </header>
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-1.5 sm:hidden">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#98A3B3]">
+            Time Machine
+          </span>
+          <TimeMachineSwitch compact />
+        </div>
+        <EraBanner />
 
-        <main id="admin-main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-8 lg:pb-24">
+        <main id="admin-main" className="tm-takeover-stats flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-8 lg:pb-24">
           {children}
         </main>
       </div>

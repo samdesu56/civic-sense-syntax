@@ -66,7 +66,7 @@ function AnswerCard({
       type="button"
       disabled={disabled}
       onClick={onSelect}
-      className={`group flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors disabled:cursor-not-allowed ${containerClass}`}
+      className={`tm-answer-card group flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors disabled:cursor-not-allowed ${containerClass}`}
     >
       <div className="flex min-w-0 items-start gap-3">
         <span

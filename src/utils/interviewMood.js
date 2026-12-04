@@ -28,6 +28,24 @@ export const PIP_MOOD_STATES = {
     dotClass: 'bg-red-400',
     statusText: 'Ears twitching! One bad line away from walking out!',
   },
+  SCARED: {
+    key: 'SCARED',
+    label: 'SCARED',
+    min: 0,
+    max: 0,
+    badgeClass: 'border-red-500/60 bg-red-600/25 text-red-100',
+    dotClass: 'bg-red-400',
+    statusText: 'Trapped inside Rivet’s cage! Looking for a hero.',
+  },
+  HAPPY: {
+    key: 'HAPPY',
+    label: 'HAPPY',
+    min: 100,
+    max: 100,
+    badgeClass: 'border-[#3E8E87]/60 bg-[#3E8E87]/25 text-[#D5EFEA]',
+    dotClass: 'bg-[#3E8E87]',
+    statusText: 'Back on duty! City systems restored.',
+  },
 };
 
 export function getMoodFromConfidence(confidence) {

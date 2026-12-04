@@ -25,6 +25,8 @@ import AnswerCard from './AnswerCard';
 import HealthBar from './HealthBar';
 import ResultScreen from './ResultScreen';
 import TypewriterText from './TypewriterText';
+import EraBanner from '../EraBanner';
+import TimeMachineSwitch from '../TimeMachineSwitch';
 
 const FEEDBACK_ADVANCE_MS = 2300;
 const TIMER_TICK_MS = 100;
@@ -392,7 +394,7 @@ function InterviewShowdown({ onNavigate }) {
   return (
     <div className="min-h-dvh bg-[#111318] pb-28 text-[#EEF1F5] sm:pb-24">
       {/* Top Showdown Header */}
-      <header className="sticky top-0 z-40 border-b border-[#FF7A00]/25 bg-[#1F1E1E]/95 backdrop-blur-md">
+      <header className="tm-takeover-navbar sticky top-0 z-40 border-b border-[#FF7A00]/25 bg-[#1F1E1E]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           {/* BlockBeacon Rival Branding + Back Link */}
           <div className="flex items-center gap-3">
@@ -432,8 +434,10 @@ function InterviewShowdown({ onNavigate }) {
             </h1>
           </div>
 
-          {/* Difficulty Selector & Rematch */}
-          <div className="flex items-center gap-2">
+          {/* Difficulty Selector, Era Switch & Rematch */}
+          <div className="flex flex-wrap items-center gap-2">
+            <TimeMachineSwitch compact />
+
             <div
               role="group"
               aria-label="Difficulty level"
@@ -471,11 +475,12 @@ function InterviewShowdown({ onNavigate }) {
             </button>
           </div>
         </div>
+        <EraBanner />
       </header>
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6 lg:px-8">
         {/* Persistent Career Record & CivicSense vs BlockBeacon Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#191E27] px-4 py-2.5 text-xs">
+        <div className="tm-panel flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#191E27] px-4 py-2.5 text-xs">
           <div className="flex items-center gap-2 text-[#CBD3DF]">
             <Landmark className="h-4 w-4 text-[#74A3D4]" aria-hidden="true" />
             <span>
@@ -524,7 +529,7 @@ function InterviewShowdown({ onNavigate }) {
           </div>
 
           {/* Round & Combo Center Indicator */}
-          <div className="flex flex-col items-center justify-center rounded-lg border border-[#FF7A00]/35 bg-[#1F1E1E] px-4 py-3 text-center md:col-span-2">
+          <div className="tm-panel flex flex-col items-center justify-center rounded-lg border border-[#FF7A00]/35 bg-[#1F1E1E] px-4 py-3 text-center md:col-span-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7A00]">
               Round {match.roundIndex + 1}
             </span>
@@ -580,19 +585,21 @@ function InterviewShowdown({ onNavigate }) {
           /* Showdown Arena */
           <section
             aria-label="Interview Showdown Arena"
-            className="rounded-xl border border-[#FF7A00]/30 bg-gradient-to-b from-[#1F1E1E] to-[#191E27] p-4 shadow-xl sm:p-6"
+            className="tm-takeover-hero tm-interview-arena rounded-xl border border-[#FF7A00]/30 bg-gradient-to-b from-[#1F1E1E] to-[#191E27] p-4 shadow-xl sm:p-6"
           >
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               {/* Candidate Portrait: Officer Pip */}
-              <div className="order-2 flex flex-row items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#111318]/80 p-4 lg:order-1 lg:col-span-3 lg:flex-col lg:justify-center lg:text-center">
-                <img
-                  src={officerPipImage}
-                  alt="Officer Pip, CivicSense candidate"
-                  width={935}
-                  height={1024}
-                  draggable={false}
-                  className="h-auto w-24 shrink-0 object-contain sm:w-28 lg:w-36"
-                />
+              <div className="tm-panel order-2 flex flex-row items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#111318]/80 p-4 lg:order-1 lg:col-span-3 lg:flex-col lg:justify-center lg:text-center">
+                <div className="tm-holo-frame shrink-0">
+                  <img
+                    src={officerPipImage}
+                    alt="Officer Pip, CivicSense candidate"
+                    width={935}
+                    height={1024}
+                    draggable={false}
+                    className="tm-pip-portrait h-auto w-24 object-contain sm:w-28 lg:w-36"
+                  />
+                </div>
                 <div className="min-w-0 space-y-1.5">
                   <span className="block text-sm font-bold text-[#EEF1F5]">Officer Pip</span>
                   <span className="block text-xs text-[#8AB4E1]">CivicSense Candidate</span>
@@ -609,7 +616,7 @@ function InterviewShowdown({ onNavigate }) {
               {/* Center Question, Countdown Timer & Answers */}
               <div className="order-1 space-y-4 lg:order-2 lg:col-span-6">
                 {/* Rivet Question Speech Card */}
-                <div className="rounded-lg border border-[#FF7A00]/45 bg-[#FFF0E2] p-4 text-[#1F1E1E] shadow-md sm:p-5">
+                <div className="tm-interview-question rounded-lg border border-[#FF7A00]/45 bg-[#FFF0E2] p-4 text-[#1F1E1E] shadow-md sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F1E1E] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FF7A00]">
                       Rivet · BlockBeacon Interviewer
@@ -751,15 +758,17 @@ function InterviewShowdown({ onNavigate }) {
               </div>
 
               {/* Interviewer Portrait: Rivet */}
-              <div className="order-3 flex flex-row items-center justify-between gap-4 rounded-lg border border-[#FF7A00]/25 bg-[#111318]/80 p-4 lg:col-span-3 lg:flex-col lg:justify-center lg:text-center">
-                <img
-                  src={rivetInterviewerImage}
-                  alt="Rivet, BlockBeacon interviewer"
-                  width={728}
-                  height={1024}
-                  draggable={false}
-                  className="h-auto w-24 shrink-0 object-contain sm:w-28 lg:w-36"
-                />
+              <div className="tm-panel order-3 flex flex-row items-center justify-between gap-4 rounded-lg border border-[#FF7A00]/25 bg-[#111318]/80 p-4 lg:col-span-3 lg:flex-col lg:justify-center lg:text-center">
+                <div className="tm-holo-frame shrink-0">
+                  <img
+                    src={rivetInterviewerImage}
+                    alt="Rivet, BlockBeacon interviewer"
+                    width={728}
+                    height={1024}
+                    draggable={false}
+                    className="tm-rivet-portrait h-auto w-24 object-contain sm:w-28 lg:w-36"
+                  />
+                </div>
                 <div className="min-w-0 space-y-1">
                   <span className="block text-sm font-bold text-[#FFF0E2]">Rivet</span>
                   <span className="block text-xs font-semibold text-[#FF7A00]">

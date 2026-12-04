@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ArrowLeft, Landmark, Loader2, LogIn, LogOut, ShieldAlert } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import EraBanner from '../EraBanner';
+import TimeMachineSwitch from '../TimeMachineSwitch';
 
 function AdminAuthGate({
   isSupabaseConfigured,
@@ -54,8 +56,16 @@ function AdminAuthGate({
   const displayedError = localError || authError;
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-[#111318] px-4 py-12 text-[#EEF1F5]">
-      <div className="w-full max-w-md rounded-md border border-white/10 bg-[#191E27] p-6 sm:p-8">
+    <div className="flex min-h-dvh flex-col bg-[#111318] text-[#EEF1F5]">
+      <EraBanner />
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-12">
+        <div className="tm-panel w-full max-w-md rounded-md border border-white/10 bg-[#191E27] p-6 sm:p-8">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#98A3B3]">
+              Time Machine
+            </span>
+            <TimeMachineSwitch compact />
+          </div>
         {/* Brand Header */}
         <div className="flex items-center gap-3 border-b border-white/10 pb-5">
           <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[#4E7DB1]/50 bg-[#202936] text-[#8AB4E1]">
@@ -197,6 +207,7 @@ function AdminAuthGate({
             </div>
           </div>
         ) : null}
+        </div>
       </div>
     </div>
   );

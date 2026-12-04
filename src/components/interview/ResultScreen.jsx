@@ -21,7 +21,7 @@ function ResultScreen({
   return (
     <section
       aria-labelledby="interview-result-heading"
-      className="interview-combo-pop rounded-xl border border-[#FF7A00]/35 bg-[#1F1E1E] p-6 shadow-2xl sm:p-8"
+      className="tm-panel interview-combo-pop rounded-xl border border-[#FF7A00]/35 bg-[#1F1E1E] p-6 shadow-2xl sm:p-8"
     >
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Visual Mascot Reaction Column */}
@@ -32,14 +32,16 @@ function ResultScreen({
                 <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
                 CivicSense Victory
               </div>
-              <img
-                src={officerPipImage}
-                alt="Officer Pip celebrating interview victory"
-                width={935}
-                height={1024}
-                draggable={false}
-                className="mt-4 h-auto w-40 object-contain sm:w-48"
-              />
+              <div className="tm-holo-frame mt-4">
+                <img
+                  src={officerPipImage}
+                  alt="Officer Pip celebrating interview victory"
+                  width={935}
+                  height={1024}
+                  draggable={false}
+                  className="tm-pip-portrait h-auto w-40 object-contain sm:w-48"
+                />
+              </div>
               <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#FF7A00]/60 bg-[#FF7A00]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FFF0E2]">
                 <Award className="h-3.5 w-3.5 text-[#FF7A00]" aria-hidden="true" />
                 EMPLOYEE OF THE MONTH
@@ -53,27 +55,31 @@ function ResultScreen({
               </div>
               <div className="mt-4 grid w-full grid-cols-2 items-end gap-3">
                 <div className="flex flex-col items-center">
-                  <img
-                    src={rivetInterviewerImage}
-                    alt="Rivet looking smug after ending the interview"
-                    width={728}
-                    height={1024}
-                    draggable={false}
-                    className="h-auto w-28 object-contain sm:w-32"
-                  />
+                  <div className="tm-holo-frame">
+                    <img
+                      src={rivetInterviewerImage}
+                      alt="Rivet looking smug after ending the interview"
+                      width={728}
+                      height={1024}
+                      draggable={false}
+                      className="tm-rivet-portrait h-auto w-28 object-contain sm:w-32"
+                    />
+                  </div>
                   <span className="mt-1.5 text-xs font-semibold text-[#FF7A00]">
                     Rivet · Smug
                   </span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <img
-                    src={officerPipImage}
-                    alt="Officer Pip looking defeated"
-                    width={935}
-                    height={1024}
-                    draggable={false}
-                    className="h-auto w-24 origin-bottom -rotate-6 object-contain opacity-80 sm:w-28"
-                  />
+                  <div className="tm-holo-frame">
+                    <img
+                      src={officerPipImage}
+                      alt="Officer Pip looking defeated"
+                      width={935}
+                      height={1024}
+                      draggable={false}
+                      className="tm-pip-portrait h-auto w-24 origin-bottom -rotate-6 object-contain opacity-80 sm:w-28"
+                    />
+                  </div>
                   <span className="mt-1.5 text-xs font-semibold text-[#98A3B3]">
                     Officer Pip · Defeated
                   </span>

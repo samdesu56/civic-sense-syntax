@@ -37,7 +37,7 @@ function RecentReports({
     <section
       id="recent-reports"
       aria-labelledby="recent-reports-heading"
-      className="border-b border-white/10 bg-[#111318] py-14 sm:py-16"
+      className="tm-takeover-reports border-b border-white/10 bg-[#111318] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">

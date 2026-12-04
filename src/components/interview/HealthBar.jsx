@@ -36,7 +36,7 @@ function HealthBar({
   return (
     <div
       key={hitEvent ? `${label}-${hitEvent.id}` : `${label}-idle`}
-      className={`rounded-lg border bg-[#1F1E1E] p-3.5 transition-colors ${borderClass} ${animClass}`}
+      className={`tm-meter rounded-lg border bg-[#1F1E1E] p-3.5 transition-colors ${borderClass} ${animClass}`}
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">

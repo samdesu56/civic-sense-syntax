@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatsSection from './components/StatsSection';
@@ -8,6 +8,7 @@ import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import ReportIssueModal from './components/ReportIssueModal';
 import OfficerPip from './components/OfficerPip';
+import HostileTakeover from './components/HostileTakeover';
 import InterviewShowdown from './components/interview/InterviewShowdown';
 import AdminAuthGate from './components/admin/AdminAuthGate';
 import AdminLayout from './components/admin/AdminLayout';
@@ -17,6 +18,7 @@ import AdminReportDetail from './components/admin/AdminReportDetail';
 import AdminSettings from './components/admin/AdminSettings';
 import { CATEGORY_TITLE_MAP } from './data/civicData';
 import { RUNAWAY_SURRENDER_COMMENT } from './data/officerPipComments';
+import { PIP_MOOD_STATES } from './utils/interviewMood';
 import {
   createCitizenReport,
   fetchPublicStats,
@@ -36,6 +38,17 @@ const EMPTY_STATS = {
   inProgress: 0,
   resolved: 0,
 };
+
+const TAKEOVER_PHASE_CLASSES = [
+  'takeover-phase-waiting',
+  'takeover-phase-breaking',
+  'takeover-phase-captured',
+  'takeover-phase-rescuing',
+  'takeover-phase-rescued',
+];
+
+const TAKEOVER_BREAKING_MS = 5000;
+const TAKEOVER_RESCUING_MS = 5000;
 
 function App() {
   const pathname = usePathname();
@@ -74,6 +87,77 @@ function App() {
   const [adminStatusFilter, setAdminStatusFilter] = useState('All');
   const [runawayState, setRunawayState] = useState({ attempts: 0, caught: false });
   const [pipAnnouncement, setPipAnnouncement] = useState(null);
+  const [takeoverPhase, setTakeoverPhase] = useState('waiting');
+  const [postRescueMood, setPostRescueMood] = useState(null);
+
+  const takeoverStartedRef = useRef(false);
+  const rescueStartedRef = useRef(false);
+  const takeoverStartTimerRef = useRef(null);
+  const takeoverBreakTimerRef = useRef(null);
+  const takeoverRescueTimerRef = useRef(null);
+
+  // Schedule the one-time Hostile Takeover (30-60s in production; ?takeoverTest=1 in DEV = ~2s).
+  useEffect(() => {
+    if (takeoverStartedRef.current) return undefined;
+
+    const isDevTest =
+      import.meta.env.DEV &&
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('takeoverTest') === '1';
+
+    const delayMs = isDevTest ? 2000 : 30000 + Math.floor(Math.random() * 30001);
+
+    takeoverStartTimerRef.current = window.setTimeout(() => {
+      if (takeoverStartedRef.current) return;
+      takeoverStartedRef.current = true;
+      setTakeoverPhase('breaking');
+
+      takeoverBreakTimerRef.current = window.setTimeout(() => {
+        setTakeoverPhase('captured');
+      }, TAKEOVER_BREAKING_MS);
+    }, delayMs);
+
+    return () => {
+      if (takeoverStartTimerRef.current) {
+        window.clearTimeout(takeoverStartTimerRef.current);
+        takeoverStartTimerRef.current = null;
+      }
+      if (takeoverBreakTimerRef.current) {
+        window.clearTimeout(takeoverBreakTimerRef.current);
+        takeoverBreakTimerRef.current = null;
+      }
+      if (takeoverRescueTimerRef.current) {
+        window.clearTimeout(takeoverRescueTimerRef.current);
+        takeoverRescueTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  // Sync takeover phase class onto document.body without touching era-* classes.
+  useEffect(() => {
+    const body = document.body;
+    body.classList.remove(...TAKEOVER_PHASE_CLASSES);
+    body.classList.add(`takeover-phase-${takeoverPhase}`);
+
+    return () => {
+      body.classList.remove(...TAKEOVER_PHASE_CLASSES);
+    };
+  }, [takeoverPhase]);
+
+  const handleTriggerRescue = useCallback(() => {
+    if (rescueStartedRef.current) return;
+    rescueStartedRef.current = true;
+    setTakeoverPhase('rescuing');
+
+    takeoverRescueTimerRef.current = window.setTimeout(() => {
+      setTakeoverPhase('rescued');
+      setPostRescueMood(PIP_MOOD_STATES.HAPPY);
+      setPipAnnouncement({
+        id: Date.now(),
+        text: "YOU DID IT! The city's back in business!",
+      });
+    }, TAKEOVER_RESCUING_MS);
+  }, []);
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -506,8 +590,30 @@ function App() {
 
   return (
     <>
+      {/* Hidden SVG pixelate filter used exclusively by body.era-1999 mascots */}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          <filter id="tm-pixelate-filter" x="0" y="0" width="100%" height="100%">
+            <feFlood x="1" y="1" height="1" width="1" />
+            <feComposite width="3" height="3" />
+            <feTile result="a" />
+            <feComposite in="SourceGraphic" in2="a" operator="in" />
+            <feMorphology operator="dilate" radius="1" />
+          </filter>
+        </defs>
+      </svg>
       {activeRouteView}
-      <OfficerPip forcedAnnouncement={pipAnnouncement} />
+      <HostileTakeover phase={takeoverPhase} onTriggerRescue={handleTriggerRescue} />
+      <OfficerPip
+        forcedAnnouncement={pipAnnouncement}
+        moodState={postRescueMood}
+        hidden={takeoverPhase === 'captured' || takeoverPhase === 'rescuing'}
+      />
     </>
   );
 }

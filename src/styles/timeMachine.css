@@ -1,0 +1,588 @@
+/* ==========================================================================
+   CivicSense Global Time Machine Era Stylesheets
+   Scoped strictly to body.era-1999, body.era-2010, and body.era-2077.
+   body.era-now intentionally defines ZERO overrides so NOW matches the exact
+   original CivicSense & Hire or Fire appearance.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1999: THE OLD INTERNET
+   -------------------------------------------------------------------------- */
+body.era-1999 {
+  color-scheme: light;
+  --tm-bg: #c6c9f2;
+  --tm-surface: #e8ebff;
+  --tm-card: #ffffff;
+  --tm-bar: #000080;
+  --tm-purple: #4b1c71;
+  --tm-text: #111122;
+  --tm-text-muted: #2d2d4d;
+  --tm-border-light: #ffffff;
+  --tm-border-dark: #5a5a7a;
+
+  font-family: "Comic Sans MS", "Comic Sans", "Times New Roman", Times, serif;
+  color: var(--tm-text);
+  background-color: var(--tm-bg);
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(132, 136, 214, 0.28) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(132, 136, 214, 0.28) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+body.era-1999 #root > div,
+body.era-1999 main,
+body.era-1999 section,
+body.era-1999 footer {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--tm-text) !important;
+  border-color: var(--tm-border-dark) !important;
+}
+
+body.era-1999 header {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-bottom: 3px ridge #ffffff !important;
+  backdrop-filter: none !important;
+}
+
+body.era-1999 header a,
+body.era-1999 header span,
+body.era-1999 nav a {
+  color: #000080 !important;
+}
+
+body.era-1999 header a:hover,
+body.era-1999 nav a:hover {
+  color: #800080 !important;
+  text-decoration: underline !important;
+}
+
+body.era-1999 article,
+body.era-1999 aside:not([aria-label="Officer Pip mascot assistant"]),
+body.era-1999 dialog,
+body.era-1999 .tm-panel,
+body.era-1999 .tm-meter,
+body.era-1999 .tm-interview-arena,
+body.era-1999 .tm-interview-question,
+body.era-1999 .tm-answer-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111122 !important;
+  border: 2px ridge #9a9ab8 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #5a5a7a !important;
+}
+
+body.era-1999 .tm-interview-question {
+  background: #ffffe1 !important;
+}
+
+body.era-1999 figure,
+body.era-1999 table {
+  background: #ffffff !important;
+  border: 2px inset #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.era-1999 thead tr {
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+body.era-1999 thead th {
+  color: #ffffff !important;
+}
+
+body.era-1999 h1,
+body.era-1999 h2,
+body.era-1999 h3,
+body.era-1999 p,
+body.era-1999 span:not(.tm-preserve-text),
+body.era-1999 td,
+body.era-1999 dd,
+body.era-1999 dt,
+body.era-1999 label,
+body.era-1999 legend,
+body.era-1999 li {
+  color: inherit;
+}
+
+body.era-1999 .text-\[\#EEF1F5\],
+body.era-1999 .text-\[\#FFF0E2\],
+body.era-1999 .text-\[\#CBD3DF\],
+body.era-1999 .text-white {
+  color: #111122 !important;
+}
+
+body.era-1999 .text-\[\#98A3B3\],
+body.era-1999 .text-\[\#778395\] {
+  color: #3a3a5c !important;
+}
+
+body.era-1999 .text-\[\#74A3D4\],
+body.era-1999 .text-\[\#8AB4E1\],
+body.era-1999 .text-\[\#67B5AE\],
+body.era-1999 .text-\[\#8DD1CA\],
+body.era-1999 .text-\[\#FF7A00\] {
+  color: #0000aa !important;
+}
+
+body.era-1999 a:not(button) {
+  text-decoration: underline;
+}
+
+body.era-1999 button,
+body.era-1999 a.bg-\[\#4E7DB1\] {
+  background: #c0c0c0 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 2px outset #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: 1px 1px 0 #000000 !important;
+  font-family: "Comic Sans MS", "Times New Roman", serif !important;
+}
+
+body.era-1999 button:active,
+body.era-1999 button[aria-pressed="true"] {
+  border-style: inset !important;
+  background: #000080 !important;
+  color: #ffffff !important;
+}
+
+body.era-1999 button[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
+
+body.era-1999 input,
+body.era-1999 select,
+body.era-1999 textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px inset #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.era-1999 .tm-banner-1999 {
+  background: #000080 !important;
+  color: #ffff66 !important;
+}
+
+body.era-1999 .tm-banner-1999 .tm-visitor-counter {
+  background: #fff6a9 !important;
+  color: #800000 !important;
+}
+
+@keyframes tm-marquee-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+body.era-1999 .tm-marquee-track {
+  display: inline-block;
+  animation: tm-marquee-scroll 18s linear infinite;
+}
+
+/* Pixelated mascots in 1999 */
+body.era-1999 .tm-pip-portrait,
+body.era-1999 .tm-rivet-portrait {
+  image-rendering: pixelated;
+  filter: url(#tm-pixelate-filter) contrast(1.12) saturate(1.1);
+}
+
+body.era-1999 .tm-pip-bubble {
+  background: #ffffe1 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #000080 !important;
+}
+
+body.era-1999 .tm-pip-bubble-tail {
+  background: #ffffe1 !important;
+  border-color: #000000 !important;
+}
+
+body.era-1999 .tm-pip-nameplate {
+  background: #000080 !important;
+  color: #ffffff !important;
+  border: 2px outset #ffffff !important;
+  border-radius: 0 !important;
+}
+
+body.era-1999 .tm-pip-nameplate * {
+  color: #ffffff !important;
+}
+
+body.era-1999 [role="progressbar"] {
+  background: #d8d8d8 !important;
+  border: 2px inset #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.era-1999 [role="progressbar"] > div {
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2010: WEB 2.0
+   -------------------------------------------------------------------------- */
+body.era-2010 {
+  color-scheme: light;
+  --tm-bg: #d9eeff;
+  --tm-text: #0d2b52;
+  --tm-text-muted: #2e4e78;
+
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: var(--tm-text);
+  background: linear-gradient(180deg, #2d8ceb 0%, #6ac1ff 260px, #d9eeff 680px, #eef7ff 100%)
+    fixed;
+}
+
+body.era-2010 #root > div,
+body.era-2010 main,
+body.era-2010 section,
+body.era-2010 footer {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--tm-text) !important;
+  border-color: rgba(24, 96, 178, 0.2) !important;
+}
+
+body.era-2010 header {
+  background: linear-gradient(180deg, #ffffff 0%, #e1f1ff 50%, #cde7ff 51%, #e8f4ff 100%) !important;
+  border-bottom: 2px solid #86bff7 !important;
+  box-shadow: 0 4px 16px rgba(14, 70, 140, 0.18) !important;
+}
+
+body.era-2010 .tm-banner-2010 {
+  background: linear-gradient(180deg, #429ff5 0%, #1c73d6 100%);
+  border-bottom: 1px solid #0d4b94;
+  box-shadow: 0 3px 10px rgba(14, 70, 140, 0.25);
+}
+
+body.era-2010 article,
+body.era-2010 aside:not([aria-label="Officer Pip mascot assistant"]),
+body.era-2010 dialog,
+body.era-2010 .tm-panel,
+body.era-2010 .tm-meter,
+body.era-2010 .tm-interview-arena,
+body.era-2010 .tm-answer-card,
+body.era-2010 figure {
+  background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%) !important;
+  color: var(--tm-text) !important;
+  border: 2px solid #b3d8ff !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 10px 24px rgba(15, 65, 130, 0.16),
+    inset 0 1px 0 #ffffff !important;
+}
+
+body.era-2010 .tm-interview-question {
+  background: linear-gradient(180deg, #fffaf2 0%, #ffe6cc 100%) !important;
+  color: #1f1e1e !important;
+  border: 2px solid #ffb066 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 8px 20px rgba(255, 122, 0, 0.2),
+    inset 0 1px 0 #ffffff !important;
+}
+
+body.era-2010 .text-\[\#EEF1F5\],
+body.era-2010 .text-\[\#FFF0E2\],
+body.era-2010 .text-\[\#CBD3DF\],
+body.era-2010 .text-white {
+  color: #0d2b52 !important;
+}
+
+body.era-2010 .text-\[\#98A3B3\],
+body.era-2010 .text-\[\#778395\] {
+  color: #2e4e78 !important;
+}
+
+body.era-2010 .text-\[\#74A3D4\],
+body.era-2010 .text-\[\#8AB4E1\] {
+  color: #1565c0 !important;
+}
+
+body.era-2010 .text-\[\#67B5AE\],
+body.era-2010 .text-\[\#8DD1CA\] {
+  color: #0f766e !important;
+}
+
+body.era-2010 button,
+body.era-2010 a.bg-\[\#4E7DB1\] {
+  background: linear-gradient(180deg, #ffffff 0%, #e7f2ff 50%, #d2e6ff 51%, #eff7ff 100%) !important;
+  color: #0d2b52 !important;
+  border: 1px solid #81b7f0 !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    0 3px 8px rgba(18, 82, 160, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+body.era-2010 button.bg-\[\#4E7DB1\],
+body.era-2010 button.bg-\[\#FF7A00\],
+body.era-2010 button[type="submit"] {
+  background: linear-gradient(180deg, #ffa83d 0%, #ff7300 50%, #e25700 51%, #ff8b1f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #c94b00 !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+body.era-2010 button.bg-\[\#4E7DB1\] *,
+body.era-2010 button.bg-\[\#FF7A00\] *,
+body.era-2010 button[type="submit"] * {
+  color: #ffffff !important;
+}
+
+body.era-2010 button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #54b2ff 0%, #1d7ae0 50%, #1562bd 51%, #2f95f5 100%) !important;
+  color: #ffffff !important;
+  border-color: #0f4ea3 !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+body.era-2010 button[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
+
+body.era-2010 input,
+body.era-2010 select,
+body.era-2010 textarea {
+  background: #ffffff !important;
+  color: #0d2b52 !important;
+  border: 1px solid #8ec2f7 !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 2px 4px rgba(13, 43, 82, 0.08) !important;
+}
+
+/* Glossy / shiny mascots in 2010 */
+body.era-2010 .tm-pip-portrait,
+body.era-2010 .tm-rivet-portrait {
+  filter: drop-shadow(0 10px 16px rgba(14, 70, 140, 0.36)) brightness(1.06) saturate(1.12);
+}
+
+body.era-2010 .tm-pip-bubble {
+  background: linear-gradient(180deg, #ffffff 0%, #e5f3ff 100%) !important;
+  color: #0d2b52 !important;
+  border: 2px solid #72b6f7 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 8px 20px rgba(15, 65, 130, 0.24),
+    inset 0 1px 0 #ffffff !important;
+}
+
+body.era-2010 .tm-pip-bubble-tail {
+  background: #e5f3ff !important;
+  border-color: #72b6f7 !important;
+}
+
+body.era-2010 .tm-pip-nameplate {
+  background: linear-gradient(180deg, #4daeff 0%, #1668c4 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #0e4a94 !important;
+  box-shadow: 0 4px 10px rgba(15, 65, 130, 0.28) !important;
+}
+
+body.era-2010 .tm-pip-nameplate * {
+  color: #ffffff !important;
+}
+
+body.era-2010 .tm-banner-2010 span {
+  color: #ffffff !important;
+}
+
+body.era-2010 [role="progressbar"] {
+  background: #d2e6ff !important;
+  border: 1px solid #8ec2f7 !important;
+  box-shadow: inset 0 2px 4px rgba(13, 43, 82, 0.15) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2077: CYBERPUNK FUTURE
+   -------------------------------------------------------------------------- */
+body.era-2077 {
+  color-scheme: dark;
+  --tm-cyan: #00f0ff;
+  --tm-magenta: #ff2a85;
+  --tm-orange: #ff7a00;
+
+  font-family: "Rajdhani", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  color: #e6fbff;
+  background-color: #05070e;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 20%, rgba(255, 42, 133, 0.14), transparent 42%),
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+/* Subtle global scanline overlay */
+body.era-2077::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.03) 0px,
+    rgba(0, 240, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+body.era-2077 #root > div,
+body.era-2077 main,
+body.era-2077 section,
+body.era-2077 footer {
+  background-color: transparent !important;
+  border-color: rgba(0, 240, 255, 0.24) !important;
+}
+
+body.era-2077 header {
+  background: rgba(6, 10, 22, 0.9) !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.5) !important;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.14) !important;
+}
+
+body.era-2077 article,
+body.era-2077 aside:not([aria-label="Officer Pip mascot assistant"]),
+body.era-2077 dialog,
+body.era-2077 .tm-panel,
+body.era-2077 .tm-meter,
+body.era-2077 .tm-interview-arena,
+body.era-2077 .tm-answer-card,
+body.era-2077 figure {
+  background: rgba(9, 14, 28, 0.88) !important;
+  border: 1px solid rgba(0, 240, 255, 0.45) !important;
+  box-shadow:
+    0 0 18px rgba(0, 240, 255, 0.12),
+    inset 0 0 14px rgba(0, 240, 255, 0.06) !important;
+}
+
+body.era-2077 .tm-interview-question {
+  background: rgba(11, 18, 36, 0.95) !important;
+  color: #e6fbff !important;
+  border: 1px solid rgba(255, 42, 133, 0.65) !important;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.18) !important;
+}
+
+body.era-2077 .tm-interview-question * {
+  color: #e6fbff !important;
+}
+
+body.era-2077 h1,
+body.era-2077 h2,
+body.era-2077 h3 {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+}
+
+body.era-2077 .text-\[\#74A3D4\],
+body.era-2077 .text-\[\#8AB4E1\],
+body.era-2077 .text-\[\#67B5AE\],
+body.era-2077 .text-\[\#8DD1CA\] {
+  color: #00f0ff !important;
+}
+
+body.era-2077 button.bg-\[\#4E7DB1\],
+body.era-2077 button.bg-\[\#FF7A00\],
+body.era-2077 button[type="submit"] {
+  background: linear-gradient(90deg, #ff2a85 0%, #ff7a00 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #ff7a00 !important;
+  box-shadow: 0 0 16px rgba(255, 42, 133, 0.45) !important;
+}
+
+body.era-2077 button:not(.bg-\[\#4E7DB1\]):not(.bg-\[\#FF7A00\]):not([type="submit"]) {
+  border-color: rgba(0, 240, 255, 0.45) !important;
+}
+
+body.era-2077 button[aria-pressed="true"] {
+  background: rgba(0, 240, 255, 0.2) !important;
+  color: #00f0ff !important;
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35) !important;
+}
+
+body.era-2077 input,
+body.era-2077 select,
+body.era-2077 textarea {
+  background: rgba(6, 10, 22, 0.95) !important;
+  color: #e6fbff !important;
+  border-color: rgba(0, 240, 255, 0.5) !important;
+}
+
+/* Holographic mascots in 2077 */
+body.era-2077 .tm-pip-portrait,
+body.era-2077 .tm-rivet-portrait {
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.78))
+    drop-shadow(0 0 22px rgba(255, 42, 133, 0.35))
+    contrast(1.08)
+    saturate(1.22);
+}
+
+body.era-2077 .tm-holo-frame {
+  position: relative;
+}
+
+body.era-2077 .tm-holo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.14) 0px,
+    rgba(0, 240, 255, 0.14) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+}
+
+body.era-2077 .tm-pip-bubble {
+  background: rgba(7, 13, 28, 0.94) !important;
+  color: #9ff8ff !important;
+  border: 1px solid #00f0ff !important;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35) !important;
+}
+
+body.era-2077 .tm-pip-bubble-tail {
+  background: #070d1c !important;
+  border-color: #00f0ff !important;
+}
+
+body.era-2077 .tm-pip-nameplate {
+  background: rgba(7, 13, 28, 0.95) !important;
+  color: #00f0ff !important;
+  border: 1px solid #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4) !important;
+}
+
+body.era-2077 [role="progressbar"] {
+  background: rgba(4, 8, 20, 0.95) !important;
+  border: 1px solid rgba(0, 240, 255, 0.45) !important;
+  box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.15) !important;
+}
+
+body.era-2077 [role="progressbar"] > div {
+  box-shadow: 0 0 12px currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.era-1999 .tm-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}

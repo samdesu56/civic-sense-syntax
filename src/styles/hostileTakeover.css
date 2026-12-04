@@ -1,0 +1,390 @@
+/* ==========================================================================
+   DROP 6: HOSTILE TAKEOVER — Destruction, Takeover & Reverse Rescue Animations
+   ========================================================================== */
+
+body.takeover-phase-breaking,
+body.takeover-phase-captured,
+body.takeover-phase-rescuing {
+  overflow-x: clip;
+}
+
+/* 1. Navigation bar: shakes violently and tilts */
+@keyframes tm-break-navbar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate3d(-10px, 2px, 0) rotate(-1.5deg);
+  }
+  24% {
+    transform: translate3d(12px, -3px, 0) rotate(1.8deg);
+  }
+  36% {
+    transform: translate3d(-14px, 5px, 0) rotate(-2.8deg);
+  }
+  52% {
+    transform: translate3d(10px, 8px, 0) rotate(2.4deg);
+  }
+  70% {
+    transform: translate3d(-8px, 12px, 0) rotate(-3.8deg);
+  }
+  100% {
+    transform: translate3d(-6px, 16px, 0) rotate(-4.2deg);
+  }
+}
+
+/* 2. Hero section: cracks and shifts sideways */
+@keyframes tm-break-hero {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(10px, -4px, 0) rotate(0.8deg);
+  }
+  36% {
+    transform: translate3d(-16px, 4px, 0) rotate(-1.2deg);
+  }
+  58% {
+    transform: translate3d(-24px, 10px, 0) rotate(1.6deg);
+  }
+  80% {
+    transform: translate3d(-30px, 14px, 0) rotate(2.1deg);
+  }
+  100% {
+    transform: translate3d(-28px, 16px, 0) rotate(2.3deg);
+  }
+}
+
+/* 3. Primary Report an Issue button: spins and falls off-screen */
+@keyframes tm-break-report-btn {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(8px, -16px, 0) rotate(-22deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(26px, 120px, 0) rotate(180deg);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate3d(44px, 420px, 0) rotate(420deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(56px, 760px, 0) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+/* 4. Statistics section: shakes, tilts, and collapses */
+@keyframes tm-break-stats {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(-10px, 0, 0) rotate(-1.2deg) scaleY(0.98);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(12px, 6px, 0) rotate(1.8deg) scaleY(0.92);
+    opacity: 0.95;
+  }
+  68% {
+    transform: translate3d(18px, 18px, 0) rotate(2.8deg) scaleY(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(22px, 26px, 0) rotate(3.4deg) scaleY(0.72);
+    opacity: 0.78;
+  }
+}
+
+/* 5. Recent Reports section: shakes, tilts, and collapses */
+@keyframes tm-break-reports {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate3d(10px, 4px, 0) rotate(1.4deg) scaleY(0.96);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) rotate(-2deg) scaleY(0.88);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-20px, 24px, 0) rotate(-3deg) scaleY(0.76);
+    opacity: 0.8;
+  }
+}
+
+/* Visible crack fault overlay on Hero during breaking/captured/rescuing */
+.tm-takeover-hero {
+  position: relative;
+}
+
+body.takeover-phase-breaking .tm-takeover-hero::after,
+body.takeover-phase-captured .tm-takeover-hero::after,
+body.takeover-phase-rescuing .tm-takeover-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 44%,
+      rgba(255, 122, 0, 0.75) 44.3%,
+      rgba(31, 30, 30, 0.95) 44.6%,
+      transparent 45.2%
+    ),
+    linear-gradient(
+      64deg,
+      transparent 58%,
+      rgba(255, 122, 0, 0.65) 58.2%,
+      rgba(31, 30, 30, 0.95) 58.5%,
+      transparent 59%
+    ),
+    linear-gradient(
+      142deg,
+      transparent 28%,
+      rgba(255, 122, 0, 0.5) 28.2%,
+      transparent 28.8%
+    );
+  opacity: 0.92;
+}
+
+/* Phase: BREAKING (5s forward destruction) */
+body.takeover-phase-breaking .tm-takeover-navbar {
+  animation: tm-break-navbar 5s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+body.takeover-phase-breaking .tm-takeover-hero {
+  animation: tm-break-hero 5s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+body.takeover-phase-breaking .tm-takeover-report-btn {
+  animation: tm-break-report-btn 5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+body.takeover-phase-breaking .tm-takeover-stats {
+  transform-origin: top center;
+  animation: tm-break-stats 5s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+body.takeover-phase-breaking .tm-takeover-reports {
+  transform-origin: top center;
+  animation: tm-break-reports 5s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+/* Phase: CAPTURED (settled broken state underneath BlockBeacon takeover) */
+body.takeover-phase-captured .tm-takeover-navbar {
+  animation: none;
+  transform: translate3d(-6px, 16px, 0) rotate(-4.2deg);
+}
+
+body.takeover-phase-captured .tm-takeover-hero {
+  animation: none;
+  transform: translate3d(-28px, 16px, 0) rotate(2.3deg);
+}
+
+body.takeover-phase-captured .tm-takeover-report-btn {
+  animation: none;
+  transform: translate3d(56px, 760px, 0) rotate(600deg);
+  opacity: 0;
+}
+
+body.takeover-phase-captured .tm-takeover-stats {
+  animation: none;
+  transform-origin: top center;
+  transform: translate3d(22px, 26px, 0) rotate(3.4deg) scaleY(0.72);
+  opacity: 0.78;
+}
+
+body.takeover-phase-captured .tm-takeover-reports {
+  animation: none;
+  transform-origin: top center;
+  transform: translate3d(-20px, 24px, 0) rotate(-3deg) scaleY(0.76);
+  opacity: 0.8;
+}
+
+/* Phase: RESCUING (same destruction animations played in reverse over 5s) */
+body.takeover-phase-rescuing .tm-takeover-navbar {
+  animation: tm-break-navbar 5s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+body.takeover-phase-rescuing .tm-takeover-hero {
+  animation: tm-break-hero 5s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+body.takeover-phase-rescuing .tm-takeover-report-btn {
+  animation: tm-break-report-btn 5s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+body.takeover-phase-rescuing .tm-takeover-stats {
+  transform-origin: top center;
+  animation: tm-break-stats 5s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+body.takeover-phase-rescuing .tm-takeover-reports {
+  transform-origin: top center;
+  animation: tm-break-reports 5s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+/* Takeover UI animations */
+@keyframes tm-rivet-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(60px, 20px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tm-rivet-surprised-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(-10px, -18px, 0) rotate(-8deg) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(140px, -40px, 0) rotate(18deg) scale(0.8);
+  }
+}
+
+@keyframes tm-cage-open {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.12);
+  }
+}
+
+@keyframes tm-pip-break-free {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.12) translateY(-10px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tm-takeover-panel-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+}
+
+.tm-rivet-enter {
+  animation: tm-rivet-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tm-rivet-surprised-exit {
+  animation: tm-rivet-surprised-exit 1600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tm-cage-open {
+  animation: tm-cage-open 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tm-pip-break-free {
+  animation: tm-pip-break-free 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tm-takeover-panel-exit {
+  animation: tm-takeover-panel-exit 2200ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.takeover-phase-breaking .tm-takeover-navbar,
+  body.takeover-phase-breaking .tm-takeover-hero,
+  body.takeover-phase-breaking .tm-takeover-report-btn,
+  body.takeover-phase-breaking .tm-takeover-stats,
+  body.takeover-phase-breaking .tm-takeover-reports,
+  body.takeover-phase-rescuing .tm-takeover-navbar,
+  body.takeover-phase-rescuing .tm-takeover-hero,
+  body.takeover-phase-rescuing .tm-takeover-report-btn,
+  body.takeover-phase-rescuing .tm-takeover-stats,
+  body.takeover-phase-rescuing .tm-takeover-reports,
+  .tm-rivet-enter,
+  .tm-rivet-surprised-exit,
+  .tm-cage-open,
+  .tm-pip-break-free,
+  .tm-takeover-panel-exit {
+    animation-duration: 10ms !important;
+  }
+}
+
+/* Preserve BlockBeacon takeover card readability in light eras (1999 / 2010) */
+body .tm-takeover-card {
+  background: #1f1e1e !important;
+  color: #fff0e2 !important;
+  border: 2px solid #ff7a00 !important;
+  border-radius: 0.75rem !important;
+}
+
+body .tm-takeover-card .tm-takeover-header {
+  background: #ff7a00 !important;
+  color: #1f1e1e !important;
+}
+
+body .tm-takeover-card .tm-takeover-header * {
+  color: #1f1e1e !important;
+}
+
+body .tm-takeover-card .tm-takeover-lockdown-badge {
+  background: #1f1e1e !important;
+  color: #fff0e2 !important;
+}
+
+body .tm-takeover-card .tm-takeover-lockdown-badge * {
+  color: #fff0e2 !important;
+}
+
+body .tm-takeover-card .tm-takeover-subpanel {
+  background: #111318 !important;
+  color: #eef1f5 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+body .tm-takeover-card .tm-takeover-subpanel p,
+body .tm-takeover-card .tm-takeover-subpanel span {
+  color: inherit;
+}
+
+body .tm-takeover-card .tm-takeover-heading,
+body .tm-takeover-card .tm-takeover-copy {
+  color: #fff0e2 !important;
+}
+
+body .tm-takeover-card .tm-takeover-rivet-bubble {
+  background: #fff0e2 !important;
+  color: #1f1e1e !important;
+}

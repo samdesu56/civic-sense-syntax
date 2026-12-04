@@ -36,7 +36,7 @@ function StatsSection({ stats, loading, error }) {
     <section
       id="statistics"
       aria-labelledby="statistics-heading"
-      className="border-b border-white/10 bg-[#191E27] py-14 sm:py-16"
+      className="tm-takeover-stats border-b border-white/10 bg-[#191E27] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">

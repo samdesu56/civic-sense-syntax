@@ -125,7 +125,10 @@ function Hero({
   };
 
   return (
-    <section id="overview" className="border-b border-white/10 bg-[#111318] py-12 sm:py-16 lg:py-20">
+    <section
+      id="overview"
+      className="tm-takeover-hero border-b border-white/10 bg-[#111318] py-12 sm:py-16 lg:py-20"
+    >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Column: Clear Public-Service Headline & Primary Actions */}
         <div className="lg:col-span-6">
@@ -148,19 +151,21 @@ function Hero({
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <button
-              ref={reportButtonRef}
-              type="button"
-              onClick={onReportClick}
-              onPointerEnter={handleReportPointerEnter}
-              style={{
-                transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-              }}
-              className="relative z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-[#4E7DB1] px-5 py-2.5 text-sm font-semibold text-white transition-[transform,background-color] duration-300 ease-out hover:bg-[#5E8EC2] motion-reduce:transition-none sm:text-base"
-            >
-              <PlusCircle className="h-4 w-4" aria-hidden="true" />
-              Report an Issue
-            </button>
+            <span className="tm-takeover-report-btn inline-block">
+              <button
+                ref={reportButtonRef}
+                type="button"
+                onClick={onReportClick}
+                onPointerEnter={handleReportPointerEnter}
+                style={{
+                  transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+                }}
+                className="relative z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-[#4E7DB1] px-5 py-2.5 text-sm font-semibold text-white transition-[transform,background-color] duration-300 ease-out hover:bg-[#5E8EC2] motion-reduce:transition-none sm:text-base"
+              >
+                <PlusCircle className="h-4 w-4" aria-hidden="true" />
+                Report an Issue
+              </button>
+            </span>
 
             <a
               href="#recent-reports"

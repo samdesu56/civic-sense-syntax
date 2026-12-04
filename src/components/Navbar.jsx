@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Landmark, LogIn, LogOut, Menu, PlusCircle, X } from 'lucide-react';
+import EraBanner from './EraBanner';
+import TimeMachineSwitch from './TimeMachineSwitch';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
@@ -42,7 +44,7 @@ function Navbar({
     session?.user?.user_metadata?.full_name || session?.user?.email || 'Signed in';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#111318]/92 backdrop-blur-md">
+    <header className="tm-takeover-navbar sticky top-0 z-40 border-b border-white/10 bg-[#111318]/92 backdrop-blur-md">
       <a
         href="#main-heading"
         className="skip-link fixed left-4 top-4 z-50 rounded-md bg-[#4E7DB1] px-4 py-2 text-sm font-semibold text-white"
@@ -103,6 +105,8 @@ function Navbar({
           </ul>
 
           <div className="flex items-center gap-2.5">
+            <TimeMachineSwitch compact className="hidden xl:inline-flex" />
+
             {session ? (
               <>
                 <span
@@ -158,6 +162,16 @@ function Navbar({
           )}
         </button>
       </div>
+
+      {/* Persistent Time Machine Switch for mobile/tablet viewports */}
+      <div className="flex items-center justify-between gap-2 border-t border-white/10 px-4 py-1.5 xl:hidden">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#98A3B3]">
+          Time Machine
+        </span>
+        <TimeMachineSwitch compact />
+      </div>
+
+      <EraBanner />
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
