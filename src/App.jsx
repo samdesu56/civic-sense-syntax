@@ -395,6 +395,7 @@ function App() {
       title: `Report ${insertedReport.id.slice(0, 8).toUpperCase()} (${CATEGORY_TITLE_MAP[insertedReport.category] || 'Issue'}) submitted.`,
       detail: 'Your report has been saved to CivicSense with status Pending.',
     });
+    setReportSubmittedSignal((prev) => prev + 1);
   };
 
   const handleUpdateReportStatus = async (reportId, nextStatus) => {
@@ -416,16 +417,38 @@ function App() {
   };
 
   const handleRunawayAttempt = (attemptNumber) => {
+    const eventId = `${Date.now()}-${Math.random()}`;
     if (attemptNumber >= 4) {
       setRunawayState({ attempts: 4, caught: true });
-      setPipAnnouncement({
-        id: Date.now(),
-        text: RUNAWAY_SURRENDER_COMMENT,
+      setRunawayEvent({
+        id: eventId,
+        attempt: 4,
+        source: 'hero',
+        surrendered: true,
       });
       return;
     }
 
     setRunawayState({ attempts: attemptNumber, caught: false });
+    setRunawayEvent({
+      id: eventId,
+      attempt: attemptNumber,
+      source: 'hero',
+      surrendered: false,
+    });
+  };
+
+  const handleModalRunawayChase = ({ attempt, source = 'modal' }) => {
+    setRunawayEvent({
+      id: `${Date.now()}-${Math.random()}`,
+      attempt,
+      source,
+      surrendered: false,
+    });
+  };
+
+  const handleRequiredFieldsFilled = () => {
+    setFormFilledSignal((prev) => prev + 1);
   };
 
   const visibleCitizenReports = currentUserId ? citizenReports : [];
@@ -440,10 +463,10 @@ function App() {
   const visibleAdminReports = currentUserId && isAdmin ? adminReports : [];
   const adminReportsLoading = Boolean(
     supabase &&
-      isAdminRoute &&
-      currentUserId &&
-      isAdmin &&
-      adminReportsMeta.loadedForUserId !== currentUserId
+    isAdminRoute &&
+    currentUserId &&
+    isAdmin &&
+    adminReportsMeta.loadedForUserId !== currentUserId
   );
   const adminReportsError =
     currentUserId && adminReportsMeta.loadedForUserId === currentUserId
@@ -583,6 +606,8 @@ function App() {
           onSignInWithGoogle={handleCitizenGoogleSignIn}
           onClose={closeReportModal}
           onSubmitReport={handleAddReport}
+          onRunawayChase={handleModalRunawayChase}
+          onRequiredFieldsFilled={handleRequiredFieldsFilled}
         />
       </div>
     );

@@ -22,6 +22,14 @@ const EMPTY_FORM = {
   image: null,
 };
 
+const SUBMIT_DODGE_GUARD_MS = 260;
+const SUBMIT_DODGE_OFFSETS = [
+  { x: -120, y: 0 },
+  { x: -205, y: -12 },
+  { x: -85, y: 8 },
+  { x: -165, y: -6 },
+];
+
 function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -35,18 +43,27 @@ function ReportIssueModal({
   onSignInWithGoogle,
   onClose,
   onSubmitReport,
+  onRunawayChase,
+  onRequiredFieldsFilled,
 }) {
   const dialogRef = useRef(null);
   const fileInputRef = useRef(null);
   const locationInputRef = useRef(null);
   const descriptionInputRef = useRef(null);
   const errorAlertRef = useRef(null);
+  const lastSubmitDodgeAtRef = useRef(0);
+  const hadModalChaseRef = useRef(false);
 
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [photoError, setPhotoError] = useState('');
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [oauthPending, setOauthPending] = useState(false);
+  const [submitDodgeCount, setSubmitDodgeCount] = useState(0);
+  const [submitDodgeOffset, setSubmitDodgeOffset] = useState({ x: 0, y: 0 });
+
+  const areRequiredFieldsFilled =
+    formData.location.trim().length > 0 && formData.description.trim().length > 0;
 
   // Sync React open state with native <dialog>.showModal() / .close()
   useEffect(() => {
@@ -111,6 +128,9 @@ function ReportIssueModal({
     setIsSubmitting(false);
     setOauthPending(false);
     setFormData(EMPTY_FORM);
+    setSubmitDodgeCount(0);
+    setSubmitDodgeOffset({ x: 0, y: 0 });
+    hadModalChaseRef.current = false;
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -128,7 +148,47 @@ function ReportIssueModal({
   const handleChange = (event) => {
     const { name, value } = event.target;
     if (formError) setFormError('');
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    const nextForm = { ...formData, [name]: value };
+    setFormData(nextForm);
+
+    const nowFilled =
+      nextForm.location.trim().length > 0 && nextForm.description.trim().length > 0;
+    if (nowFilled) {
+      if (submitDodgeOffset.x !== 0 || submitDodgeOffset.y !== 0) {
+        setSubmitDodgeOffset({ x: 0, y: 0 });
+      }
+      if (hadModalChaseRef.current) {
+        hadModalChaseRef.current = false;
+        setSubmitDodgeCount(0);
+        onRequiredFieldsFilled?.();
+      }
+    }
+  };
+
+  const handleSubmitPointerEnter = (event) => {
+    if (isSubmitting || areRequiredFieldsFilled) return;
+    if (event.pointerType === 'touch') return;
+
+    const now = Date.now();
+    if (now - lastSubmitDodgeAtRef.current < SUBMIT_DODGE_GUARD_MS) return;
+    lastSubmitDodgeAtRef.current = now;
+
+    const nextCount = submitDodgeCount + 1;
+    hadModalChaseRef.current = true;
+    setSubmitDodgeCount(nextCount);
+
+    const candidate = SUBMIT_DODGE_OFFSETS[(nextCount - 1) % SUBMIT_DODGE_OFFSETS.length];
+    const maxShift = Math.min(200, Math.max(70, window.innerWidth * 0.22));
+    setSubmitDodgeOffset({
+      x: Math.max(-maxShift, candidate.x),
+      y: candidate.y,
+    });
+
+    onRunawayChase?.({
+      attempt: nextCount,
+      source: 'modal',
+    });
   };
 
   // Validates JPG/JPEG/PNG/WEBP <= 5 MB and keeps the File + local preview
@@ -535,7 +595,13 @@ function ReportIssueModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-[#4E7DB1] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#5E8EC2] disabled:cursor-not-allowed disabled:opacity-65"
+              onPointerEnter={handleSubmitPointerEnter}
+              style={{
+                transform: areRequiredFieldsFilled
+                  ? 'translate3d(0px, 0px, 0)'
+                  : `translate3d(${submitDodgeOffset.x}px, ${submitDodgeOffset.y}px, 0)`,
+              }}
+              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-[#4E7DB1] px-5 py-2 text-sm font-semibold text-white transition-[transform,background-color] duration-200 ease-out hover:bg-[#5E8EC2] disabled:cursor-not-allowed disabled:opacity-65 motion-reduce:transition-none"
             >
               {isSubmitting ? (
                 <>
