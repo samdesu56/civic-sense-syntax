@@ -16,7 +16,6 @@ import AdminReports from './components/admin/AdminReports';
 import AdminReportDetail from './components/admin/AdminReportDetail';
 import AdminSettings from './components/admin/AdminSettings';
 import { CATEGORY_TITLE_MAP } from './data/civicData';
-import { RUNAWAY_SURRENDER_COMMENT } from './data/officerPipComments';
 import {
   createCitizenReport,
   fetchPublicStats,
@@ -73,7 +72,9 @@ function App() {
   const [submissionNotice, setSubmissionNotice] = useState(null);
   const [adminStatusFilter, setAdminStatusFilter] = useState('All');
   const [runawayState, setRunawayState] = useState({ attempts: 0, caught: false });
-  const [pipAnnouncement, setPipAnnouncement] = useState(null);
+  const [runawayEvent, setRunawayEvent] = useState(null);
+  const [formFilledSignal, setFormFilledSignal] = useState(0);
+  const [reportSubmittedSignal, setReportSubmittedSignal] = useState(0);
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -311,6 +312,7 @@ function App() {
       title: `Report ${insertedReport.id.slice(0, 8).toUpperCase()} (${CATEGORY_TITLE_MAP[insertedReport.category] || 'Issue'}) submitted.`,
       detail: 'Your report has been saved to CivicSense with status Pending.',
     });
+    setReportSubmittedSignal((prev) => prev + 1);
   };
 
   const handleUpdateReportStatus = async (reportId, nextStatus) => {
@@ -332,16 +334,38 @@ function App() {
   };
 
   const handleRunawayAttempt = (attemptNumber) => {
+    const eventId = `${Date.now()}-${Math.random()}`;
     if (attemptNumber >= 4) {
       setRunawayState({ attempts: 4, caught: true });
-      setPipAnnouncement({
-        id: Date.now(),
-        text: RUNAWAY_SURRENDER_COMMENT,
+      setRunawayEvent({
+        id: eventId,
+        attempt: 4,
+        source: 'hero',
+        surrendered: true,
       });
       return;
     }
 
     setRunawayState({ attempts: attemptNumber, caught: false });
+    setRunawayEvent({
+      id: eventId,
+      attempt: attemptNumber,
+      source: 'hero',
+      surrendered: false,
+    });
+  };
+
+  const handleModalRunawayChase = ({ attempt, source = 'modal' }) => {
+    setRunawayEvent({
+      id: `${Date.now()}-${Math.random()}`,
+      attempt,
+      source,
+      surrendered: false,
+    });
+  };
+
+  const handleRequiredFieldsFilled = () => {
+    setFormFilledSignal((prev) => prev + 1);
   };
 
   const visibleCitizenReports = currentUserId ? citizenReports : [];
@@ -499,6 +523,8 @@ function App() {
           onSignInWithGoogle={handleCitizenGoogleSignIn}
           onClose={closeReportModal}
           onSubmitReport={handleAddReport}
+          onRunawayChase={handleModalRunawayChase}
+          onRequiredFieldsFilled={handleRequiredFieldsFilled}
         />
       </div>
     );
@@ -507,7 +533,11 @@ function App() {
   return (
     <>
       {activeRouteView}
-      <OfficerPip forcedAnnouncement={pipAnnouncement} />
+      <OfficerPip
+        runawayEvent={runawayEvent}
+        formFilledSignal={formFilledSignal}
+        reportSubmittedSignal={reportSubmittedSignal}
+      />
     </>
   );
 }
